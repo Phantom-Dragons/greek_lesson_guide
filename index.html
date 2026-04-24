@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greek Lessons Guide — π+φ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2ec;
+  --card:#fff;
+  --teal:#1a7a5e;--teal-l:#e2f4ee;--teal-d:#0f5240;
+  --blue:#1a4f8a;--blue-l:#e5eef8;
+  --amber:#b05e00;--amber-l:#fdf0e0;
+  --red:#8a1a1a;--red-l:#fae8e8;
+  --purple:#4a1a8a;--purple-l:#eeebfa;
+  --green:#1a6a1a;--green-l:#e5f4e5;
+  --slate:#2a3a4a;--slate-l:#eef1f4;
+  --text:#1a1a1a;--muted:#5a5a5a;--border:#e0dbd0;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh}
+
+/* NAV */
+.top-nav{background:var(--slate);padding:0;display:flex;align-items:stretch;overflow-x:auto;position:sticky;top:0;z-index:200;scrollbar-width:none}
+.top-nav::-webkit-scrollbar{display:none}
+.nav-home{background:var(--teal);color:#fff;padding:14px 20px;font-weight:600;font-size:.9rem;cursor:pointer;white-space:nowrap;border:none;font-family:'DM Sans',sans-serif;transition:background .2s}
+.nav-home:hover{background:var(--teal-d)}
+.nav-btn{background:transparent;color:rgba(255,255,255,.65);padding:14px 16px;font-size:.78rem;font-weight:500;cursor:pointer;white-space:nowrap;border:none;font-family:'DM Sans',sans-serif;border-bottom:3px solid transparent;transition:all .2s}
+.nav-btn:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-btn.active{color:#fff;border-bottom-color:var(--teal)}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 50px)}
+.page.visible{display:block}
+
+/* HOME PAGE */
+.home-hero{background:linear-gradient(135deg,var(--teal-d) 0%,var(--teal) 50%,#2a9a7a 100%);padding:3.5rem 2rem 2.5rem;text-align:center;color:#fff}
+.home-hero h1{font-family:'Playfair Display',serif;font-size:2.4rem;margin-bottom:.5rem;letter-spacing:-.02em}
+.home-hero p{opacity:.8;font-size:1rem;font-weight:300;max-width:480px;margin:.5rem auto 0}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;padding:2rem;max-width:900px;margin:0 auto}
+.home-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;cursor:pointer;transition:all .2s;border-top:4px solid transparent}
+.home-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.home-card .hc-icon{font-size:1.8rem;margin-bottom:.5rem}
+.home-card .hc-unit{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:3px;font-weight:500}
+.home-card .hc-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:.25rem}
+.home-card .hc-sub{font-size:.8rem;color:var(--muted)}
+.hc-0{border-top-color:var(--purple)}.hc-1{border-top-color:var(--blue)}.hc-2{border-top-color:var(--teal)}.hc-3{border-top-color:var(--amber)}.hc-4{border-top-color:var(--red)}.hc-5{border-top-color:var(--slate)}.hc-6{border-top-color:#1a6a8a}.hc-7{border-top-color:var(--purple)}
+
+/* LESSON PAGE LAYOUT */
+.lesson{max-width:820px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.lesson-header{margin-bottom:2rem;padding-bottom:1rem;border-bottom:2px solid var(--border)}
+.lesson-unit{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.25rem}
+.lesson-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:.4rem;line-height:1.2}
+.lesson-desc{font-size:.95rem;color:var(--muted);max-width:580px}
+
+/* SECTION BLOCKS */
+.block{margin-bottom:1.5rem}
+.block-title{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:6px 12px;border-radius:6px 6px 0 0;display:inline-block;margin-bottom:0}
+.block-body{background:var(--card);border:1px solid var(--border);border-radius:0 var(--radius) var(--radius) var(--radius);padding:1.25rem}
+
+.bt-learn{background:var(--blue);color:#fff}
+.bt-mem{background:var(--red);color:#fff}
+.bt-do{background:var(--teal);color:#fff}
+.bt-ex{background:var(--amber);color:#fff}
+.bt-hard{background:var(--purple);color:#fff}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;font-size:.875rem;margin:.5rem 0}
+th{background:var(--bg);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 10px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:6px 10px;border-bottom:1px solid #f0ece5;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#faf8f4}
+.hi{font-weight:600}
+.hi-t{color:var(--teal);font-weight:600}
+.hi-b{color:var(--blue);font-weight:600}
+.hi-r{color:var(--red);font-weight:600}
+.hi-a{color:var(--amber);font-weight:600}
+.hi-p{color:var(--purple);font-weight:600}
+
+/* EXAMPLES */
+.ex{background:var(--teal-l);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;padding:.6rem 1rem;margin:.4rem 0;font-size:.875rem}
+.ex .gr{font-size:1rem;font-weight:600;color:var(--teal-d);margin-bottom:1px}
+.ex .pr{font-size:.75rem;color:var(--muted);font-style:italic;margin-bottom:1px}
+.ex .en{font-size:.82rem;color:var(--text)}
+.ex-b{background:var(--blue-l);border-left-color:var(--blue)}.ex-b .gr{color:var(--blue)}
+.ex-a{background:var(--amber-l);border-left-color:var(--amber)}.ex-a .gr{color:var(--amber)}
+.ex-r{background:var(--red-l);border-left-color:var(--red)}.ex-r .gr{color:var(--red)}
+.ex-p{background:var(--purple-l);border-left-color:var(--purple)}.ex-p .gr{color:var(--purple)}
+
+/* NOTE */
+.note{background:#fffbee;border:1px solid #e8d06a;border-radius:8px;padding:.65rem 1rem;font-size:.83rem;color:#5a4700;margin:.6rem 0}
+.note::before{content:"💡 "}
+.rule{background:var(--slate);color:#fff;border-radius:8px;padding:.75rem 1rem;font-size:.875rem;margin:.6rem 0}
+.rule .rt{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:3px}
+.rule strong{color:#7dd3c0}
+
+/* SENTENCE PARTS */
+.sentence{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:.5rem 0;padding:.75rem;background:var(--bg);border-radius:8px}
+.sp{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sw{padding:5px 12px;border-radius:5px;font-weight:600;font-size:.95rem}
+.sw-s{background:#d4edd4;color:#1a4a1a}
+.sw-v{background:var(--blue-l);color:#0a2560}
+.sw-o{background:var(--amber-l);color:#6a3800}
+.sw-n{background:var(--bg);border:1px solid var(--border);color:var(--text);font-weight:400}
+.sr{font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MEMORY CARDS */
+.mem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem;margin:.5rem 0}
+.mem-card{background:var(--red-l);border:1px solid #dba0a0;border-radius:8px;padding:.65rem .75rem;text-align:center}
+.mem-card .mc-gr{font-size:1.1rem;font-weight:700;color:var(--red);margin-bottom:2px}
+.mem-card .mc-sub{font-size:.72rem;color:var(--red);opacity:.8;margin-bottom:4px}
+.mem-card .mc-en{font-size:.8rem;color:var(--text)}
+.mem-card .mc-tip{font-size:.7rem;color:var(--muted);font-style:italic;margin-top:3px}
+
+/* STEP LIST */
+.steps{margin:.5rem 0}
+.step{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.6rem}
+.sn{background:var(--teal);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;flex-shrink:0;margin-top:2px}
+.st{font-size:.875rem;line-height:1.5}
+.st strong{color:var(--teal)}
+
+/* PILL TAGS */
+.pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:.72rem;font-weight:600;margin:2px}
+.pill-t{background:var(--teal-l);color:var(--teal-d)}
+.pill-b{background:var(--blue-l);color:var(--blue)}
+.pill-r{background:var(--red-l);color:var(--red)}
+.pill-a{background:var(--amber-l);color:var(--amber)}
+.pill-p{background:var(--purple-l);color:var(--purple)}
+
+/* QUIZ */
+.quiz{margin-top:2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--border)}
+.q{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;margin-bottom:.75rem}
+.q-num{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.35rem}
+.q-text{font-size:.95rem;font-weight:500;margin-bottom:.75rem}
+.q-opts{display:flex;flex-direction:column;gap:.4rem}
+.q-opt{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border-radius:6px;border:1.5px solid var(--border);cursor:pointer;font-size:.875rem;background:var(--bg);transition:all .18s;user-select:none}
+.q-opt:hover{border-color:var(--teal);background:var(--teal-l)}
+.q-opt.correct{background:#d4f0e0;border-color:var(--teal);color:var(--teal-d);font-weight:600}
+.q-opt.wrong{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.q-opt.disabled{cursor:default;pointer-events:none}
+.q-fb{margin-top:.6rem;padding:.5rem .75rem;border-radius:6px;font-size:.83rem;display:none}
+.q-fb.show{display:block}
+.q-fb.ok{background:#d4f0e0;color:var(--teal-d)}
+.q-fb.no{background:var(--red-l);color:var(--red)}
+.quiz-score{background:var(--slate);color:#fff;border-radius:var(--radius);padding:1.25rem;text-align:center;display:none;margin-top:1rem}
+.quiz-score h3{font-size:1.3rem;margin-bottom:.25rem}
+.quiz-score p{opacity:.8;font-size:.875rem}
+.quiz-btn{background:var(--teal);color:#fff;border:none;padding:10px 24px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.875rem;font-weight:600;cursor:pointer;margin-top:.75rem;transition:background .2s}
+.quiz-btn:hover{background:var(--teal-d)}
+.quiz-reset{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.82rem;cursor:pointer;margin-top:.5rem;transition:background .2s}
+.quiz-reset:hover{background:rgba(255,255,255,.25)}
+
+/* TRIGGER WORD */
+.trigger{display:block;background:var(--teal-l);border:1px solid #a0d8c8;border-radius:5px;padding:4px 10px;font-size:.875rem;color:#085040;margin:3px 0}
+.trigger strong{color:var(--teal);font-weight:700}
+
+/* DIVIDER */
+hr{border:none;border-top:1px solid var(--border);margin:1rem 0}
+
+/* TWO COLS */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){.two-col{grid-template-columns:1fr}.sentence{flex-direction:column}.home-hero h1{font-size:1.8rem}.mem-grid{grid-template-columns:1fr 1fr}}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:10px;font-size:.72rem;font-weight:600;margin:.15rem}
+.badge-mem{background:var(--red-l);color:var(--red)}
+.badge-do{background:var(--teal-l);color:var(--teal-d)}
+.badge-learn{background:var(--blue-l);color:var(--blue)}
+
+/* VOCAB GRID */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.5rem;margin:.5rem 0}
+.vcard{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:.5rem .75rem}
+.vcard .vgr{font-weight:600;font-size:.9rem;color:var(--text)}
+.vcard .ven{font-size:.8rem;color:var(--muted)}
+.vcard .vpr{font-size:.72rem;color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+  <button class="nav-home" onclick="showPage('home')">🏠 Home</button>
+  <button class="nav-btn" onclick="showPage('pstruct')" style="color:#f0c060;font-weight:600">📐 Structure</button>
+  <button class="nav-btn" onclick="showPage('p0')">Intro</button>
+  <button class="nav-btn" onclick="showPage('p1')">Unit 1</button>
+  <button class="nav-btn" onclick="showPage('p2')">Unit 2</button>
+  <button class="nav-btn" onclick="showPage('p3')">Unit 3</button>
+  <button class="nav-btn" onclick="showPage('p4')">Unit 4</button>
+  <button class="nav-btn" onclick="showPage('p5')">Unit 5 Review</button>
+  <button class="nav-btn" onclick="showPage('p6')">Unit 6</button>
+  <button class="nav-btn" onclick="showPage('p7')">Unit 7</button>
+</nav>
+
+
+<!-- ══════════════════════════════════
+     STRUCTURE PAGE
+══════════════════════════════════ -->
+<div id="pstruct" class="page">
+<div class="lesson">
+  <div class="lesson-header">
+    <div class="lesson-unit">📐 Reference Guide</div>
+    <div class="lesson-title">Greek Sentence Structure — Complete Guide</div>
+    <div class="lesson-desc">Everything you need to recognise, build and transform Greek sentences. Every pattern explained step by step with before/after examples. Bookmark this page.</div>
+  </div>
+
+  <!-- ─── SECTION 1: RECOGNISING A SENTENCE ─── -->
+  <div class="block">
+    <div class="block-title bt-learn">1 · How to read a Greek sentence</div>
+    <div class="block-body">
+      <p style="font-size:.9rem;margin-bottom:.75rem">Greek word order is <strong>flexible</strong> — unlike English, you can move words around. The <em>article</em> tells you the role of each word, not its position.</p>
+      <div class="rule"><div class="rt">The 3 questions to ask about any sentence</div>
+        <strong>1. Who/what is doing it?</strong> → find the SUBJECT (nominative article: ο/η/το)<br>
+        <strong>2. What are they doing?</strong> → find the VERB<br>
+        <strong>3. Who/what receives it?</strong> → find the OBJECT (accusative article: τον/την/το)
+      </div>
+      <div class="sentence">
+        <div class="sp"><div class="sw sw-s">Η Ζωή</div><div class="sr">subject (η)</div></div>
+        <div class="sp"><div class="sw sw-v">βλέπει</div><div class="sr">verb</div></div>
+        <div class="sp"><div class="sw sw-o">τον Πέτρο</div><div class="sr">object (τον)</div></div>
+      </div>
+      <div class="ex-b"><div class="gr">Η Ζωή βλέπει τον Πέτρο. = Τον Πέτρο βλέπει η Ζωή.</div><div class="en">Both mean "Zoi sees Petros." — word order changes for emphasis, meaning stays the same because the articles tell you who is who.</div></div>
+      <div class="note">The key: if you see <strong>τον/την/τους/τις</strong> before a noun — that noun is the OBJECT, no matter where it sits in the sentence.</div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 2: ARTICLE CASES ─── -->
+  <div class="block">
+    <div class="block-title bt-hard">2 · The 3 cases — what articles look like in each role</div>
+    <div class="block-body">
+      <p style="font-size:.88rem;margin-bottom:.75rem">Greek nouns have 3 roles (cases). The article changes to signal which role the noun is playing.</p>
+      <table>
+        <tr><th>Case</th><th>Role</th><th>Masc.</th><th>Fem.</th><th>Neut.</th><th>Masc. pl</th><th>Fem. pl</th><th>Neut. pl</th></tr>
+        <tr><td class="hi-b">Nominative</td><td>Subject — who does it</td><td class="hi-b">ο</td><td class="hi-b">η</td><td class="hi-b">το</td><td class="hi-b">οι</td><td class="hi-b">οι</td><td class="hi-b">τα</td></tr>
+        <tr><td class="hi-a">Accusative</td><td>Object — who receives it</td><td class="hi-a">τον</td><td class="hi-a">την/τη</td><td class="hi-a">το</td><td class="hi-a">τους</td><td class="hi-a">τις</td><td class="hi-a">τα</td></tr>
+        <tr><td class="hi-t">Genitive</td><td>Possession — of whom</td><td class="hi-t">του</td><td class="hi-t">της</td><td class="hi-t">του</td><td class="hi-t">των</td><td class="hi-t">των</td><td class="hi-t">των</td></tr>
+      </table>
+      <div class="note">Neuter nouns (το) look the same in nominative AND accusative — one less thing to worry about!</div>
+      <div style="margin-top:.75rem">
+        <div class="ex-b"><div class="gr"><span class="hi-b">Ο</span> φίλος μου είναι εδώ. → Βλέπω <span class="hi-a">τον</span> φίλο μου. → Το σπίτι <span class="hi-t">του</span> φίλου μου.</div><div class="en">My friend is here. (NOM) → I see my friend. (ACC) → My friend's house. (GEN)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 3: NOUN CHANGES BY CASE ─── -->
+  <div class="block">
+    <div class="block-title bt-mem">3 · How nouns change across cases — full patterns</div>
+    <div class="block-body">
+      <p style="font-size:.88rem;margin-bottom:.6rem">Not only the article changes — the <strong>noun ending</strong> often changes too. Here are all the patterns:</p>
+
+      <p style="font-size:.8rem;font-weight:600;color:var(--blue);margin:.6rem 0 .3rem">MASCULINE nouns</p>
+      <table>
+        <tr><th>Type</th><th>Nominative (subject)</th><th>Accusative (object)</th><th>Genitive (of)</th></tr>
+        <tr><td>-ος type</td><td>ο φίλ<span class="hi-b">ος</span></td><td>τον φίλ<span class="hi-a">ο</span></td><td>του φίλ<span class="hi-t">ου</span></td></tr>
+        <tr><td>-ας type</td><td>ο άντρ<span class="hi-b">ας</span></td><td>τον άντρ<span class="hi-a">α</span></td><td>του άντρ<span class="hi-t">α</span></td></tr>
+        <tr><td>-ης type</td><td>ο μαθητ<span class="hi-b">ής</span></td><td>τον μαθητ<span class="hi-a">ή</span></td><td>του μαθητ<span class="hi-t">ή</span></td></tr>
+      </table>
+
+      <p style="font-size:.8rem;font-weight:600;color:var(--teal);margin:.75rem 0 .3rem">FEMININE nouns</p>
+      <table>
+        <tr><th>Type</th><th>Nominative (subject)</th><th>Accusative (object)</th><th>Genitive (of)</th></tr>
+        <tr><td>-η type</td><td>η φίλ<span class="hi-b">η</span></td><td>τη(ν) φίλ<span class="hi-a">η</span></td><td>της φίλ<span class="hi-t">ης</span></td></tr>
+        <tr><td>-α type</td><td>η μαμ<span class="hi-b">ά</span></td><td>τη(ν) μαμ<span class="hi-a">ά</span></td><td>της μαμ<span class="hi-t">άς</span></td></tr>
+        <tr><td>-η city</td><td>η Αθήν<span class="hi-b">α</span></td><td>στην Αθήν<span class="hi-a">α</span></td><td>της Αθήν<span class="hi-t">ας</span></td></tr>
+      </table>
+
+      <p style="font-size:.8rem;font-weight:600;color:var(--amber);margin:.75rem 0 .3rem">NEUTER nouns</p>
+      <table>
+        <tr><th>Type</th><th>Nominative</th><th>Accusative</th><th>Genitive</th></tr>
+        <tr><td>-ο type</td><td>το βιβλί<span class="hi-b">ο</span></td><td>το βιβλί<span class="hi-a">ο</span> ← same!</td><td>του βιβλί<span class="hi-t">ου</span></td></tr>
+        <tr><td>-ι type</td><td>το παιδ<span class="hi-b">ί</span></td><td>το παιδ<span class="hi-a">ί</span> ← same!</td><td>του παιδι<span class="hi-t">ού</span></td></tr>
+        <tr><td>-μα type</td><td>το όνομ<span class="hi-b">α</span></td><td>το όνομ<span class="hi-a">α</span> ← same!</td><td>του ονόμ<span class="hi-t">ατος</span></td></tr>
+      </table>
+      <div class="note">Neuter accusative = nominative always. Genitive of -μα words adds -ατος — the hardest pattern to remember!</div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 4: SINGULAR TO PLURAL ─── -->
+  <div class="block">
+    <div class="block-title bt-learn">4 · Making plurals — step by step</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">3 steps to pluralise any noun</div>
+        <strong>Step 1:</strong> identify the gender (from the article: ο/η/το)<br>
+        <strong>Step 2:</strong> identify the ending of the singular noun<br>
+        <strong>Step 3:</strong> apply the correct plural ending from the table below
+      </div>
+      <table>
+        <tr><th>Gender</th><th>Singular</th><th>→ Plural article</th><th>Singular ending</th><th>→ Plural ending</th><th>Example</th></tr>
+        <tr><td>Masculine</td><td>ο</td><td class="hi-b">οι</td><td>-ος</td><td class="hi-b">-οι</td><td>φίλ<b>ος</b> → φίλ<span class="hi-b">οι</span></td></tr>
+        <tr><td>Masculine</td><td>ο</td><td class="hi-b">οι</td><td>-ας / -ης</td><td class="hi-b">-ες</td><td>άντρ<b>ας</b> → άντρ<span class="hi-b">ες</span></td></tr>
+        <tr><td>Feminine</td><td>η</td><td class="hi-b">οι</td><td>-α / -η</td><td class="hi-b">-ες</td><td>φίλ<b>η</b> → φίλ<span class="hi-b">ες</span></td></tr>
+        <tr><td>Neuter</td><td>το</td><td class="hi-b">τα</td><td>-ο</td><td class="hi-b">-α</td><td>σπίτ<b>ο</b> → σπίτ<span class="hi-b">α</span></td></tr>
+        <tr><td>Neuter</td><td>το</td><td class="hi-b">τα</td><td>-ι</td><td class="hi-b">-ιά</td><td>παιδ<b>ί</b> → παιδ<span class="hi-b">ιά</span></td></tr>
+        <tr><td>Neuter</td><td>το</td><td class="hi-b">τα</td><td>-μα</td><td class="hi-b">-ματα</td><td>όνομ<b>α</b> → ονόμ<span class="hi-b">ατα</span></td></tr>
+      </table>
+      <p style="font-size:.8rem;font-weight:600;margin:.75rem 0 .3rem">Plural accusative (objects)</p>
+      <table>
+        <tr><th>Gender</th><th>Plural nominative</th><th>→ Plural accusative</th><th>Example</th></tr>
+        <tr><td>Masculine</td><td>οι φίλοι</td><td class="hi-a">τους φίλους</td><td>Βλέπω τους φίλους μου.</td></tr>
+        <tr><td>Feminine</td><td>οι φίλες</td><td class="hi-a">τις φίλες</td><td>Βλέπω τις φίλες μου.</td></tr>
+        <tr><td>Neuter</td><td>τα παιδιά</td><td class="hi-a">τα παιδιά</td><td>Βλέπω τα παιδιά. ← same!</td></tr>
+      </table>
+      <div class="ex"><div class="gr">Ο φίλος → οι φίλοι → τους φίλους → των φίλων</div><div class="en">The friend → the friends (subject) → the friends (object) → of the friends</div></div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 5: SENTENCE TYPES ─── -->
+  <div class="block">
+    <div class="block-title bt-learn">5 · The 4 sentence types — how to build each one</div>
+    <div class="block-body">
+
+      <p style="font-size:.85rem;font-weight:600;color:var(--teal);margin-bottom:.4rem">TYPE 1 — Positive statement</p>
+      <div class="rule"><div class="rt">Formula</div>SUBJECT (nom.) + VERB + OBJECT (acc.) / DESCRIPTION</div>
+      <div class="sentence">
+        <div class="sp"><div class="sw sw-s">Ο Πέτρος</div><div class="sr">subject</div></div>
+        <div class="sp"><div class="sw sw-v">αγαπά</div><div class="sr">verb</div></div>
+        <div class="sp"><div class="sw sw-o">τη Ζωή</div><div class="sr">object</div></div>
+      </div>
+      <div class="ex"><div class="gr">Εγώ διαβάζω ελληνικά κάθε μέρα.</div><div class="en">I study Greek every day.</div></div>
+
+      <hr style="margin:.8rem 0;border-color:var(--border)">
+      <p style="font-size:.85rem;font-weight:600;color:var(--red);margin-bottom:.4rem">TYPE 2 — Negative statement</p>
+      <div class="rule"><div class="rt">Formula</div>SUBJECT + <strong style="color:#e87070">δεν</strong> + VERB + OBJECT</div>
+      <div class="sentence">
+        <div class="sp"><div class="sw sw-s">Εγώ</div><div class="sr">subject</div></div>
+        <div class="sp"><div class="sw" style="background:#fae8e8;color:#5a0a0a;font-weight:600">δεν</div><div class="sr">negative</div></div>
+        <div class="sp"><div class="sw sw-v">μιλώ</div><div class="sr">verb</div></div>
+        <div class="sp"><div class="sw sw-n">ελληνικά</div><div class="sr">what</div></div>
+      </div>
+      <div class="ex-r"><div class="gr">Δεν έχω αυτοκίνητο. · Δεν τρώω κρέας. · Δεν πάω σήμερα.</div><div class="en">I don't have a car. · I don't eat meat. · I'm not going today.</div></div>
+      <div class="note">δεν ALWAYS goes directly before the verb. Nothing can go between δεν and the verb.</div>
+
+      <hr style="margin:.8rem 0;border-color:var(--border)">
+      <p style="font-size:.85rem;font-weight:600;color:var(--blue);margin-bottom:.4rem">TYPE 3 — Question</p>
+      <div class="rule"><div class="rt">Formula</div>Option A: QUESTION WORD + VERB + SUBJECT? &nbsp;|&nbsp; Option B: Same as statement but with rising intonation + ; at end</div>
+      <table>
+        <tr><th>Question word</th><th>Pronunciation</th><th>Meaning</th><th>Example question</th></tr>
+        <tr><td class="hi-b">τι;</td><td>tee</td><td>what</td><td>Τι κάνεις; (What are you doing?)</td></tr>
+        <tr><td class="hi-b">ποιος/ποια/ποιο;</td><td>PYos/PYa/PYo</td><td>who / which</td><td>Ποιος είναι αυτός; (Who is he?)</td></tr>
+        <tr><td class="hi-b">πού;</td><td>pou</td><td>where</td><td>Πού μένεις; (Where do you live?)</td></tr>
+        <tr><td class="hi-b">πότε;</td><td>PO-te</td><td>when</td><td>Πότε φεύγεις; (When are you leaving?)</td></tr>
+        <tr><td class="hi-b">γιατί;</td><td>ya-TEE</td><td>why</td><td>Γιατί δεν έρχεσαι; (Why aren't you coming?)</td></tr>
+        <tr><td class="hi-b">πώς;</td><td>pos</td><td>how</td><td>Πώς πας στη δουλειά; (How do you get to work?)</td></tr>
+        <tr><td class="hi-b">πόσο/πόσοι;</td><td>PO-so/PO-si</td><td>how much/many</td><td>Πόσα παιδιά έχεις; (How many children?)</td></tr>
+        <tr><td class="hi-b">από πού;</td><td>a-PO pou</td><td>where from</td><td>Από πού είσαι; (Where are you from?)</td></tr>
+      </table>
+      <div class="ex-b"><div class="gr">Ο Πέτρος βλέπει τη Ζωή. → Ποιον βλέπει ο Πέτρος; → Βλέπει τη Ζωή ο Πέτρος;</div><div class="en">Statement → WH question → Yes/No question (same words, just raise voice at end)</div></div>
+
+      <hr style="margin:.8rem 0;border-color:var(--border)">
+      <p style="font-size:.85rem;font-weight:600;color:var(--purple);margin-bottom:.4rem">TYPE 4 — Subjunctive (want to / must / can)</p>
+      <div class="rule"><div class="rt">Formula</div>SUBJECT + TRIGGER VERB + <strong style="color:#9d7de8">να</strong> + SUBJUNCTIVE VERB + OBJECT</div>
+      <div class="sentence">
+        <div class="sp"><div class="sw sw-s">Εγώ</div><div class="sr">subject</div></div>
+        <div class="sp"><div class="sw sw-v">θέλω</div><div class="sr">trigger</div></div>
+        <div class="sp"><div class="sw" style="background:var(--purple-l);color:var(--purple);font-weight:700">να</div><div class="sr">connector</div></div>
+        <div class="sp"><div class="sw" style="background:#e8e0f8;color:#2a0a6a;font-weight:600">πάω</div><div class="sr">subj. verb</div></div>
+        <div class="sp"><div class="sw sw-o">στην αγορά</div><div class="sr">where</div></div>
+      </div>
+      <div class="ex-p"><div class="gr">Θέλω να πάω. · Πρέπει να πληρώσω. · Μπορώ να δοκιμάσω;</div><div class="en">I want to go. · I must pay. · Can I try?</div></div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 6: TRANSFORMING SENTENCES ─── -->
+  <div class="block">
+    <div class="block-title bt-ex">6 · Transforming sentences — step-by-step examples</div>
+    <div class="block-body">
+      <p style="font-size:.88rem;margin-bottom:.75rem">Practice taking one base sentence and changing it into different forms. This is the core skill of Greek grammar.</p>
+
+      <p style="font-size:.85rem;font-weight:600;margin-bottom:.4rem">Base sentence: <em>Ο φίλος μου βλέπει την ταινία.</em> (My friend watches the film.)</p>
+      <table>
+        <tr><th>Transform</th><th>What changes</th><th>Result</th></tr>
+        <tr><td>Make it negative</td><td>add δεν before verb</td><td class="hi-r">Ο φίλος μου <b>δεν</b> βλέπει την ταινία.</td></tr>
+        <tr><td>Make it a question</td><td>add ; at end + raise voice</td><td class="hi-b">Ο φίλος μου βλέπει την ταινία<b>;</b></td></tr>
+        <tr><td>Make it WH question</td><td>start with τι;</td><td class="hi-b"><b>Τι</b> βλέπει ο φίλος μου;</td></tr>
+        <tr><td>Add "I want to"</td><td>add θέλω να + change verb</td><td class="hi-p">Ο φίλος μου <b>θέλει να</b> <b>δει</b> την ταινία.</td></tr>
+        <tr><td>Make friend plural</td><td>ο φίλος → οι φίλοι</td><td class="hi-t">Οι <b>φίλοι</b> μου βλέπουν την ταινία.</td></tr>
+        <tr><td>Make film plural</td><td>την ταινία → τις ταινίες</td><td class="hi-t">Ο φίλος μου βλέπει <b>τις ταινίες</b>.</td></tr>
+        <tr><td>Replace film with "it"</td><td>την ταινία → την (pronoun)</td><td class="hi-a">Ο φίλος μου <b>την</b> βλέπει. (He watches it)</td></tr>
+        <tr><td>Change to genitive</td><td>show whose film</td><td class="hi-t">Η ταινία <b>του φίλου μου</b>. (My friend's film)</td></tr>
+      </table>
+
+      <p style="font-size:.85rem;font-weight:600;margin:1rem 0 .4rem">Second example: <em>Η αδελφή μου αγοράζει ένα φόρεμα.</em> (My sister buys a dress.)</p>
+      <table>
+        <tr><th>Transform</th><th>What changes</th><th>Result</th></tr>
+        <tr><td>Make negative</td><td>δεν before verb</td><td class="hi-r">Η αδελφή μου <b>δεν</b> αγοράζει ένα φόρεμα.</td></tr>
+        <tr><td>Add must</td><td>πρέπει να + subjunctive</td><td class="hi-p">Η αδελφή μου <b>πρέπει να αγοράσει</b> ένα φόρεμα.</td></tr>
+        <tr><td>Make her plural</td><td>η αδελφή → οι αδελφές, verb changes</td><td class="hi-t">Οι <b>αδελφές</b> μου <b>αγοράζουν</b> ένα φόρεμα.</td></tr>
+        <tr><td>Who question</td><td>ποια at start</td><td class="hi-b"><b>Ποια</b> αγοράζει ένα φόρεμα;</td></tr>
+        <tr><td>What question</td><td>τι at start</td><td class="hi-b"><b>Τι</b> αγοράζει η αδελφή σου;</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 7: ADJECTIVE AGREEMENT ─── -->
+  <div class="block">
+    <div class="block-title bt-hard">7 · Adjective agreement — making adjectives match</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">The rule</div>Every adjective has 3 forms. It must match the noun in <strong>gender AND case</strong>. Adjective goes BEFORE the noun.</div>
+      <table>
+        <tr><th>Adjective</th><th>Masculine (ο)</th><th>Feminine (η)</th><th>Neuter (το)</th><th>Meaning</th></tr>
+        <tr><td>-ος/-η/-ο</td><td>καλ<span class="hi-r">ός</span></td><td>καλ<span class="hi-r">ή</span></td><td>καλ<span class="hi-r">ό</span></td><td>good</td></tr>
+        <tr><td>-ος/-α/-ο</td><td>ωραί<span class="hi-r">ος</span></td><td>ωραί<span class="hi-r">α</span></td><td>ωραί<span class="hi-r">ο</span></td><td>nice</td></tr>
+        <tr><td>-ύς/-ιά/-ύ</td><td>βαρ<span class="hi-r">ύς</span></td><td>βαρι<span class="hi-r">ά</span></td><td>βαρ<span class="hi-r">ύ</span></td><td>heavy</td></tr>
+      </table>
+      <p style="font-size:.8rem;font-weight:600;margin:.75rem 0 .3rem">Adjective + noun combinations — all 3 cases:</p>
+      <table>
+        <tr><th>Case</th><th>Masculine example</th><th>Feminine example</th><th>Neuter example</th></tr>
+        <tr><td>Nominative (subject)</td><td>ο καλ<span class="hi-b">ός</span> φίλ<span class="hi-b">ος</span></td><td>η καλ<span class="hi-b">ή</span> φίλ<span class="hi-b">η</span></td><td>το καλ<span class="hi-b">ό</span> παιδ<span class="hi-b">ί</span></td></tr>
+        <tr><td>Accusative (object)</td><td>τον καλ<span class="hi-a">ό</span> φίλ<span class="hi-a">ο</span></td><td>τη(ν) καλ<span class="hi-a">ή</span> φίλ<span class="hi-a">η</span></td><td>το καλ<span class="hi-a">ό</span> παιδ<span class="hi-a">ί</span></td></tr>
+        <tr><td>Genitive (of)</td><td>του καλ<span class="hi-t">ού</span> φίλ<span class="hi-t">ου</span></td><td>της καλ<span class="hi-t">ής</span> φίλ<span class="hi-t">ης</span></td><td>του καλ<span class="hi-t">ού</span> παιδι<span class="hi-t">ού</span></td></tr>
+      </table>
+      <div class="ex-r"><div class="gr">Βλέπω έναν <span class="hi-r">μεγάλο</span> σκύλο. (I see a big dog — masc. acc.) · Έχω μια <span class="hi-r">ωραία</span> φίλη. (I have a nice friend — fem. acc.)</div></div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 8: VERB CONJUGATION PATTERNS ─── -->
+  <div class="block">
+    <div class="block-title bt-learn">8 · All verb patterns side by side</div>
+    <div class="block-body">
+      <p style="font-size:.88rem;margin-bottom:.5rem">Three regular groups + 6 key irregulars. Spot the group by looking at the dictionary form (the "I" form).</p>
+      <table>
+        <tr><th>Person</th><th>Group A<br><small>-ω no accent</small></th><th>Group B1<br><small>-ώ, you=-άς</small></th><th>Group B2<br><small>-ώ, you=-είς</small></th><th>-ομαι verbs</th></tr>
+        <tr><td>I</td><td class="hi-b">-ω</td><td class="hi-t">-ώ</td><td class="hi-r">-ώ</td><td class="hi-p">-ομαι/-αμαι</td></tr>
+        <tr><td>you</td><td class="hi-b">-εις</td><td class="hi-t">-άς</td><td class="hi-r">-είς</td><td class="hi-p">-εσαι/-άσαι</td></tr>
+        <tr><td>he/she</td><td class="hi-b">-ει</td><td class="hi-t">-ά</td><td class="hi-r">-εί</td><td class="hi-p">-εται/-άται</td></tr>
+        <tr><td>we</td><td class="hi-b">-ουμε</td><td class="hi-t">-άμε</td><td class="hi-r">-ούμε</td><td class="hi-p">-όμαστε/-άμαστε</td></tr>
+        <tr><td>you pl</td><td class="hi-b">-ετε</td><td class="hi-t">-άτε</td><td class="hi-r">-είτε</td><td class="hi-p">-εστε/-άστε</td></tr>
+        <tr><td>they</td><td class="hi-b">-ουν</td><td class="hi-t">-άνε</td><td class="hi-r">-ούν</td><td class="hi-p">-ονται/-ούνται</td></tr>
+        <tr><td style="color:var(--muted)">examples</td><td style="font-size:.78rem">κάνω, γράφω,<br>διαβάζω, πίνω</td><td style="font-size:.78rem">μιλώ, αγαπώ,<br>περνώ, ρωτώ</td><td style="font-size:.78rem">τηλεφωνώ, μπορώ,<br>αργώ, ευχαριστώ</td><td style="font-size:.78rem">κοιμάμαι,<br>σηκώνομαι</td></tr>
+      </table>
+
+      <p style="font-size:.8rem;font-weight:600;color:var(--red);margin:.75rem 0 .3rem">Irregular verbs — present tense full tables</p>
+      <table>
+        <tr><th>Person</th><th>είμαι<br>to be</th><th>πάω<br>to go</th><th>τρώω<br>to eat</th><th>λέω<br>to say</th><th>ακούω<br>to hear</th></tr>
+        <tr><td>I</td><td class="hi-r">είμαι</td><td class="hi-r">πάω</td><td class="hi-r">τρώω</td><td class="hi-r">λέω</td><td class="hi-r">ακούω</td></tr>
+        <tr><td>you</td><td class="hi-r">είσαι</td><td class="hi-r">πας</td><td class="hi-r">τρως</td><td class="hi-r">λες</td><td class="hi-r">ακούς</td></tr>
+        <tr><td>he/she</td><td class="hi-r">είναι</td><td class="hi-r">πάει</td><td class="hi-r">τρώει</td><td class="hi-r">λέει</td><td class="hi-r">ακούει</td></tr>
+        <tr><td>we</td><td class="hi-r">είμαστε</td><td class="hi-r">πάμε</td><td class="hi-r">τρώμε</td><td class="hi-r">λέμε</td><td class="hi-r">ακούμε</td></tr>
+        <tr><td>you pl</td><td class="hi-r">είστε</td><td class="hi-r">πάτε</td><td class="hi-r">τρώτε</td><td class="hi-r">λέτε</td><td class="hi-r">ακούτε</td></tr>
+        <tr><td>they</td><td class="hi-r">είναι</td><td class="hi-r">πάνε</td><td class="hi-r">τρώνε</td><td class="hi-r">λένε</td><td class="hi-r">ακούνε</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 9: SUBJUNCTIVE FULL PATTERN ─── -->
+  <div class="block">
+    <div class="block-title bt-hard">9 · Subjunctive — the complete decision tree</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">When: after να in any of these trigger phrases</div>
+        θέλω να · πρέπει να · μπορώ να · μπορείς να · δεν θέλω να · για να · λέω να · σκέφτομαι να
+      </div>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="st">Is it one of the <strong>6 irregular subjunctives</strong>? Use memorised form:<br>
+          λέω→<span class="hi-r">πω</span> · έρχομαι→<span class="hi-r">έρθω</span> · τρώω→<span class="hi-r">φάω</span> · βλέπω→<span class="hi-r">δω</span> · πηγαίνω→<span class="hi-r">πάω</span> · πίνω→<span class="hi-r">πιω</span></div></div>
+        <div class="step"><div class="sn">2</div><div class="st">Does it end in <strong>-ώ with accent</strong>? → Group B → replace <em>-ώ</em> with <strong>-ήσω</strong> (I), <strong>-ήσεις</strong> (you), etc.</div></div>
+        <div class="step"><div class="sn">3</div><div class="st">Does it end in <strong>-ω no accent</strong>? → Group A → change the stem:<br>
+          <span class="pill pill-p">-ζω → -σω</span><span class="pill pill-p">-φω → -ψω</span><span class="pill pill-p">-χ/-κ → -ξω</span><span class="pill pill-p">-νω → -σω</span>
+        </div></div>
+        <div class="step"><div class="sn">4</div><div class="st">Add person ending: <strong>-ω / -εις / -ει / -ουμε / -ετε / -ουν</strong></div></div>
+      </div>
+      <table>
+        <tr><th>Present (I)</th><th>Group</th><th>Stem change</th><th>Subjunctive (I)</th><th>Subjunctive (you)</th><th>Subjunctive (we)</th></tr>
+        <tr><td>κάνω</td><td>A</td><td>no change</td><td class="hi-p">να κάνω</td><td>να κάνεις</td><td>να κάνουμε</td></tr>
+        <tr><td>γράφω</td><td>A</td><td>-φ → -ψ</td><td class="hi-p">να γράψω</td><td>να γράψεις</td><td>να γράψουμε</td></tr>
+        <tr><td>διαβάζω</td><td>A</td><td>-ζ → -σ</td><td class="hi-p">να διαβάσω</td><td>να διαβάσεις</td><td>να διαβάσουμε</td></tr>
+        <tr><td>ανοίγω</td><td>A</td><td>-γ → -ξ</td><td class="hi-p">να ανοίξω</td><td>να ανοίξεις</td><td>να ανοίξουμε</td></tr>
+        <tr><td>πληρώνω</td><td>A</td><td>-ν → -σ</td><td class="hi-p">να πληρώσω</td><td>να πληρώσεις</td><td>να πληρώσουμε</td></tr>
+        <tr><td>αγοράζω</td><td>A</td><td>-ζ → -σ</td><td class="hi-p">να αγοράσω</td><td>να αγοράσεις</td><td>να αγοράσουμε</td></tr>
+        <tr><td>μιλώ</td><td>B</td><td>add -ήσ-</td><td class="hi-p">να μιλήσω</td><td>να μιλήσεις</td><td>να μιλήσουμε</td></tr>
+        <tr><td>βοηθώ</td><td>B</td><td>add -ήσ-</td><td class="hi-p">να βοηθήσω</td><td>να βοηθήσεις</td><td>να βοηθήσουμε</td></tr>
+        <tr><td>τρώω</td><td>IRREG</td><td>completely new</td><td class="hi-r">να φάω</td><td>να φας</td><td>να φάμε</td></tr>
+        <tr><td>πηγαίνω</td><td>IRREG</td><td>completely new</td><td class="hi-r">να πάω</td><td>να πας</td><td>να πάμε</td></tr>
+        <tr><td>βλέπω</td><td>IRREG</td><td>completely new</td><td class="hi-r">να δω</td><td>να δεις</td><td>να δούμε</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 10: GENITIVE / POSSESSION ─── -->
+  <div class="block">
+    <div class="block-title bt-learn">10 · Possession — 3 ways to show it</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">3 ways to say something belongs to someone</div>
+        Method 1: Possessive pronoun (μου/σου/του…) — after the noun<br>
+        Method 2: Genitive case (article + noun changes) — for names and nouns<br>
+        Method 3: του/της/τους as standalone pronoun — replaces the whole genitive phrase
+      </div>
+      <table>
+        <tr><th>Method</th><th>Example</th><th>Translation</th></tr>
+        <tr><td>Possessive pronoun</td><td class="hi-t">το σπίτι <b>μου</b></td><td>my house</td></tr>
+        <tr><td>Possessive pronoun</td><td class="hi-t">το σπίτι <b>του</b> / <b>της</b></td><td>his house / her house</td></tr>
+        <tr><td>Genitive of name</td><td class="hi-t">το σπίτι <b>του Πέτρου</b></td><td>Petros's house</td></tr>
+        <tr><td>Genitive of noun</td><td class="hi-t">το σπίτι <b>της αδελφής μου</b></td><td>my sister's house</td></tr>
+        <tr><td>Genitive of noun</td><td class="hi-t">η σελίδα <b>του βιβλίου</b></td><td>the page of the book</td></tr>
+      </table>
+      <div class="note">Possessive pronouns (μου/σου/του…) are short and simple. Use them when no specific name is needed. Use the full genitive when you say whose specifically: "του Πέτρου".</div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 11: PREPOSITIONS + CASE ─── -->
+  <div class="block">
+    <div class="block-title bt-mem">11 · Prepositions and which case follows them</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">Key rule</div>After <strong>με, σε, για, από</strong> → always use <strong>accusative</strong> articles (τον/την/το/τους/τις/τα)</div>
+      <table>
+        <tr><th>Preposition</th><th>Meaning</th><th>+ Masc.</th><th>+ Fem.</th><th>+ Neut.</th><th>Example</th></tr>
+        <tr><td class="hi-t">με</td><td>with</td><td>τον</td><td>την</td><td>το</td><td>με τον φίλο μου</td></tr>
+        <tr><td class="hi-t">σε → στον/στην/στο</td><td>in/at/to</td><td>στον</td><td>στην</td><td>στο</td><td>στην Αθήνα</td></tr>
+        <tr><td class="hi-t">για</td><td>for</td><td>τον</td><td>την</td><td>το</td><td>για τον Πέτρο</td></tr>
+        <tr><td class="hi-t">από</td><td>from</td><td>τον</td><td>την</td><td>το</td><td>από την Αίγυπτο</td></tr>
+      </table>
+      <p style="font-size:.8rem;font-weight:600;margin:.75rem 0 .3rem">σε contracts with the article — memorise these!</p>
+      <table>
+        <tr><td class="hi-a">σε + τον = <strong>στον</strong></td><td>Πάω <b>στον</b> Πέτρο.</td><td>I go to Petros.</td></tr>
+        <tr><td class="hi-a">σε + την = <strong>στην</strong></td><td>Μένω <b>στην</b> Αθήνα.</td><td>I live in Athens.</td></tr>
+        <tr><td class="hi-a">σε + το = <strong>στο</strong></td><td>Πάω <b>στο</b> σχολείο.</td><td>I go to school.</td></tr>
+        <tr><td class="hi-a">σε + τους = <strong>στους</strong></td><td>Μιλώ <b>στους</b> φίλους.</td><td>I speak to the friends.</td></tr>
+        <tr><td class="hi-a">σε + τις = <strong>στις</strong></td><td>Στις 3 η ώρα.</td><td>At 3 o&#39;clock.</td></tr>
+        <tr><td class="hi-a">σε + τα = <strong>στα</strong></td><td>Μένω <b>στα</b> βόρεια.</td><td>I live in the north.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 12: RECOGNITION GUIDE ─── -->
+  <div class="block">
+    <div class="block-title bt-ex">12 · Quick recognition guide — what does each word signal?</div>
+    <div class="block-body">
+      <p style="font-size:.88rem;margin-bottom:.6rem">When you see an unfamiliar sentence, use these signals to decode it instantly:</p>
+      <table>
+        <tr><th>You see</th><th>It signals</th><th>Example</th></tr>
+        <tr><td class="hi-b">ο / η / το + noun</td><td>Subject (nominative) — who does the action</td><td><b>Ο</b> Πέτρος βλέπει…</td></tr>
+        <tr><td class="hi-a">τον / την + noun</td><td>Object (accusative) — masculine/feminine object</td><td>βλέπει <b>τον</b> φίλο / <b>την</b> Ζωή</td></tr>
+        <tr><td class="hi-a">τους / τις + noun</td><td>Plural object</td><td>βλέπει <b>τους</b> φίλους</td></tr>
+        <tr><td class="hi-t">του / της + noun</td><td>Possession (genitive) — of / whose</td><td>το σπίτι <b>του</b> Πέτρου</td></tr>
+        <tr><td class="hi-r">δεν + verb</td><td>Negative sentence</td><td><b>Δεν</b> πάω.</td></tr>
+        <tr><td class="hi-p">να + verb</td><td>Subjunctive — want/must/can to do</td><td>θέλω <b>να</b> πάω</td></tr>
+        <tr><td class="hi-b">τι / ποιος / πού…</td><td>Question word — WH question</td><td><b>Τι</b> κάνεις;</td></tr>
+        <tr><td class="hi-r">μου/σου/του/μας…</td><td>Possession pronoun — after the noun</td><td>ο φίλος <b>μου</b></td></tr>
+        <tr><td class="hi-t">πιο + adjective</td><td>Comparative (more)</td><td><b>πιο</b> ακριβό</td></tr>
+        <tr><td class="hi-b">-ουν / -άνε / -ούν</td><td>Plural verb (they form)</td><td>βλέπ<b>ουν</b> / μιλ<b>άνε</b></td></tr>
+        <tr><td class="hi-b">οι + noun / τα + noun</td><td>Plural noun (subject)</td><td><b>Οι</b> φίλοι / <b>τα</b> παιδιά</td></tr>
+        <tr><td class="hi-a">-εις / -άς / -είς</td><td>"You" verb form</td><td>κάν<b>εις</b> / μιλ<b>άς</b></td></tr>
+      </table>
+
+      <div class="rule" style="margin-top:.75rem"><div class="rt">Master decoding strategy — 4 steps</div>
+        <strong>1.</strong> Find the verb (the action word)<br>
+        <strong>2.</strong> Find the subject (ο/η/το before a noun = subject)<br>
+        <strong>3.</strong> Find the object (τον/την/τους/τις before a noun = object)<br>
+        <strong>4.</strong> Check for modifiers: δεν (negative), να (subjunctive), question words
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz"><div class="quiz-title">🎯 Structure Quiz — test your recognition skills</div><div id="quiz-pstruct"></div><div class="quiz-score" id="score-pstruct"></div></div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     HOME
+══════════════════════════════════ -->
+<div id="home" class="page visible">
+  <div class="home-hero">
+    <h1>Ελληνικά στο π+φ</h1>
+    <p>Your interactive lesson guide. One page per unit — explanations, examples, vocab, and a quiz for every lesson.</p>
+  </div>
+  <div class="home-grid">
+    <div class="home-card" style="border-top:4px solid #b08a00;background:#fffdf0;cursor:pointer;transition:all .2s;border-radius:12px;padding:1.25rem;border:1px solid #e0dbd0" onclick="showPage('pstruct')" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+      <div class="hc-icon">📐</div>
+      <div class="hc-unit">Reference</div>
+      <div class="hc-title" style="font-family:Playfair Display,serif;font-size:1.05rem;font-weight:700;margin-bottom:.25rem">Greek Structure Guide</div>
+      <div class="hc-sub" style="font-size:.8rem;color:#5a5a5a">Sentences &bull; cases &bull; plurals &bull; questions &bull; all patterns</div>
+    </div>
+    <div class="home-card hc-0" onclick="showPage('p0')">
+      <div class="hc-icon">🔤</div>
+      <div class="hc-unit">Intro Unit</div>
+      <div class="hc-title">The Alphabet</div>
+      <div class="hc-sub">24 letters · sounds · stress</div>
+    </div>
+    <div class="home-card hc-1" onclick="showPage('p1')">
+      <div class="hc-icon">👋</div>
+      <div class="hc-unit">Unit 1</div>
+      <div class="hc-title">Γεια σου! Τι κάνεις;</div>
+      <div class="hc-sub">Greetings · είμαι · Group A verbs · nouns</div>
+    </div>
+    <div class="home-card hc-2" onclick="showPage('p2')">
+      <div class="hc-icon">🗺️</div>
+      <div class="hc-unit">Unit 2</div>
+      <div class="hc-title">Πού πάει η παρέα;</div>
+      <div class="hc-sub">Group B verbs · prepositions · object articles</div>
+    </div>
+    <div class="home-card hc-3" onclick="showPage('p3')">
+      <div class="hc-icon">🏠</div>
+      <div class="hc-unit">Unit 3</div>
+      <div class="hc-title">Στο σπίτι</div>
+      <div class="hc-sub">Family · plural nouns · possessives · pronouns</div>
+    </div>
+    <div class="home-card hc-4" onclick="showPage('p4')">
+      <div class="hc-icon">☕</div>
+      <div class="hc-unit">Unit 4</div>
+      <div class="hc-title">Βγαίνουμε έξω</div>
+      <div class="hc-sub">Adjectives · comparatives · B2 verbs · ordering</div>
+    </div>
+    <div class="home-card hc-5" onclick="showPage('p5')">
+      <div class="hc-icon">🔁</div>
+      <div class="hc-unit">Unit 5</div>
+      <div class="hc-title">Επανάληψη Α΄</div>
+      <div class="hc-sub">Full review of Units 1–4</div>
+    </div>
+    <div class="home-card hc-6" onclick="showPage('p6')">
+      <div class="hc-icon">📅</div>
+      <div class="hc-unit">Unit 6</div>
+      <div class="hc-title">Κάθε μέρα</div>
+      <div class="hc-sub">Daily life · time · -ομαι verbs · genitive</div>
+    </div>
+    <div class="home-card hc-7" onclick="showPage('p7')">
+      <div class="hc-icon">🛒</div>
+      <div class="hc-unit">Unit 7</div>
+      <div class="hc-title">Στην αγορά</div>
+      <div class="hc-sub">Shopping · subjunctive · να + verb</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     INTRO — ALPHABET
+══════════════════════════════════ -->
+<div id="p0" class="page">
+<div class="lesson">
+  <div class="lesson-header">
+    <div class="lesson-unit">Intro Unit · Φωνητική – Γραφή</div>
+    <div class="lesson-title">The Greek Alphabet</div>
+    <div class="lesson-desc">Before anything else, you need to read Greek. This unit teaches all 24 letters, their sounds, and how stress works. Once you know this, every other unit becomes much easier.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 What this unit teaches</div>
+    <div class="block-body">
+      <p style="margin-bottom:.75rem;font-size:.9rem">Greek has <strong>24 letters</strong>. Most sounds exist in Arabic or English — there are very few truly new sounds. The hardest part is that <strong>one sound can be written many ways</strong>.</p>
+      <div class="rule"><div class="rt">The big challenge</div>The [i] sound (like "ee") is written 5 different ways: <strong>η, ι, υ, οι, ει</strong>. You must memorise which spelling is used for each word.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">🔤 The 5 vowel sounds</div>
+    <div class="block-body">
+      <table>
+        <tr><th>Sound</th><th>Letters that make it</th><th>Think of it as…</th><th>Example word</th></tr>
+        <tr><td>[a]</td><td class="hi-b">Α α</td><td>"a" in father</td><td>αεροπλάνο (plane)</td></tr>
+        <tr><td>[e]</td><td class="hi-b">Ε ε, ΑΙ αι</td><td>"e" in bed</td><td>ένα (one)</td></tr>
+        <tr><td class="hi-r">[i] ← 5 ways!</td><td class="hi-b">Η η, Ι ι, Υ υ, ΟΙ οι, ΕΙ ει</td><td>"ee" in feet</td><td>ήλιος (sun)</td></tr>
+        <tr><td>[o]</td><td class="hi-b">Ο ο, Ω ω</td><td>"o" in hot</td><td>όχι (no)</td></tr>
+        <tr><td>[u]</td><td class="hi-b">ΟΥ ου</td><td>"oo" in food</td><td>ουρανός (sky)</td></tr>
+      </table>
+      <div class="note">Ο and Ω sound identical! The only difference is spelling — Ω is used at the end of many verb forms.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ Tricky consonants to memorise</div>
+    <div class="block-body">
+      <table>
+        <tr><th>Letter</th><th>Sound</th><th>Compare to…</th><th>Example</th></tr>
+        <tr><td class="hi-r">Β β</td><td>[v]</td><td>NOT "b" — it's "v" like in "very"</td><td>βιβλίο (book)</td></tr>
+        <tr><td class="hi-r">Δ δ</td><td>[ð] soft th</td><td>"th" in "the" or "this"</td><td>δελφίνι (dolphin)</td></tr>
+        <tr><td class="hi-r">Θ θ</td><td>[θ] hard th</td><td>"th" in "think" or "three"</td><td>θάλασσα (sea)</td></tr>
+        <tr><td class="hi-r">Φ φ</td><td>[f]</td><td>"f" in food</td><td>φωτογραφία (photo)</td></tr>
+        <tr><td class="hi-r">Χ χ</td><td>[x]</td><td>Like Arabic خ (kha)</td><td>χάρτης (map)</td></tr>
+        <tr><td class="hi-r">Ξ ξ</td><td>[ks]</td><td>"x" in taxi</td><td>ξέρω (I know)</td></tr>
+        <tr><td class="hi-r">Ψ ψ</td><td>[ps]</td><td>"ps" in oops</td><td>ψωμί (bread)</td></tr>
+        <tr><td class="hi-r">ΜΠ μπ</td><td>[b]</td><td>"b" in ball — two letters make one sound!</td><td>μπύρα (beer)</td></tr>
+        <tr><td class="hi-r">ΝΤ ντ</td><td>[d]</td><td>"d" in door</td><td>ντομάτα (tomato)</td></tr>
+        <tr><td class="hi-r">ΓΚ γκ</td><td>[g]</td><td>"g" in garden</td><td>αγκαλιά (hug)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-do">✅ What you need to DO — stress</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">The stress rule</div>Every Greek word has <strong>exactly one stressed syllable</strong>. It is marked with an accent ΄. You must say that syllable <strong>louder and longer</strong>.</div>
+      <div class="ex"><div class="gr">κα-ΛΗ-με-ρα</div><div class="pr">ka-LI-me-ra</div><div class="en">Good morning — stress on LI</div></div>
+      <div class="ex"><div class="gr">ευ-χα-ρι-ΣΤΩ</div><div class="pr">ef-ha-ri-STO</div><div class="en">Thank you — stress on STO</div></div>
+      <div class="ex"><div class="gr">πα-ρα-κα-ΛΩ</div><div class="pr">pa-ra-ka-LO</div><div class="en">Please / You're welcome — stress on LO</div></div>
+      <div class="note">When you see a word with no accent (like με, να, ο, η, το), it is unstressed — say it lightly and quickly.</div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <div class="quiz-title">🎯 Quick quiz — Intro Unit</div>
+    <div id="quiz-p0"></div>
+    <div class="quiz-score" id="score-p0"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     UNIT 1
+══════════════════════════════════ -->
+<div id="p1" class="page">
+<div class="lesson">
+  <div class="lesson-header">
+    <div class="lesson-unit">Unit 1 · Γεια σου! Τι κάνεις;</div>
+    <div class="lesson-title">Hello! What do you do?</div>
+    <div class="lesson-desc">This unit is about meeting people. You learn to greet, introduce yourself, say where you're from, what you study or do for work — and the most important verb in Greek: <em>είμαι</em> (to be). You also learn how all regular "-ω" verbs work.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 What this lesson teaches</div>
+    <div class="block-body">
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="st"><strong>Greetings</strong> — how to say hello, goodbye, thank you formally and informally</div></div>
+        <div class="step"><div class="sn">2</div><div class="st"><strong>είμαι (to be)</strong> — the most used verb; all 6 forms must be memorised</div></div>
+        <div class="step"><div class="sn">3</div><div class="st"><strong>Group A verbs (-ω)</strong> — a regular pattern that works for hundreds of verbs</div></div>
+        <div class="step"><div class="sn">4</div><div class="st"><strong>Nouns and articles (ο/η/το)</strong> — every noun has a gender you must learn</div></div>
+        <div class="step"><div class="sn">5</div><div class="st"><strong>Country vocabulary</strong> — Είμαι από… / Μένω στη/στον/στο…</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ Memorise: Greetings</div>
+    <div class="block-body">
+      <table>
+        <tr><th>Greek</th><th>Pronunciation</th><th>Meaning</th><th>When?</th></tr>
+        <tr><td class="hi">Γεια σου</td><td>YA-su</td><td>Hello / Bye (informal)</td><td>friends</td></tr>
+        <tr><td class="hi">Γεια σας</td><td>YA-sas</td><td>Hello / Bye (formal/pl)</td><td>strangers, groups</td></tr>
+        <tr><td class="hi">Καλημέρα</td><td>ka-li-ME-ra</td><td>Good morning</td><td>morning</td></tr>
+        <tr><td class="hi">Καλησπέρα</td><td>ka-li-SPE-ra</td><td>Good evening</td><td>evening</td></tr>
+        <tr><td class="hi">Καληνύχτα</td><td>ka-li-NEEH-ta</td><td>Good night</td><td>bedtime</td></tr>
+        <tr><td class="hi">Ευχαριστώ</td><td>ef-ha-ri-STO</td><td>Thank you</td><td>always</td></tr>
+        <tr><td class="hi">Παρακαλώ</td><td>pa-ra-ka-LO</td><td>Please / You're welcome</td><td>both uses!</td></tr>
+        <tr><td class="hi">Συγγνώμη</td><td>sig-NO-mi</td><td>Sorry / Excuse me</td><td>both uses!</td></tr>
+        <tr><td class="hi">Τι κάνεις;</td><td>tee KA-nis</td><td>How are you? (informal)</td><td>friends</td></tr>
+        <tr><td class="hi">Καλά, ευχαριστώ</td><td>ka-LA ef-ha-ri-STO</td><td>Fine, thank you</td><td>reply</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ Memorise: είμαι — to be</div>
+    <div class="block-body">
+      <div class="note">This verb is completely irregular — every form is different. Learn these 6 forms by heart. You use them in almost every sentence.</div>
+      <table>
+        <tr><th>Person</th><th>Greek</th><th>Say it</th><th>Example</th></tr>
+        <tr><td>I</td><td class="hi-b">είμαι</td><td>EE-me</td><td>Είμαι φοιτητής. (I am a student)</td></tr>
+        <tr><td>you</td><td class="hi-b">είσαι</td><td>EE-se</td><td>Είσαι από την Ελλάδα; (Are you from Greece?)</td></tr>
+        <tr><td>he / she / it</td><td class="hi-b">είναι</td><td>EE-ne</td><td>Είναι μουσικός. (He is a musician)</td></tr>
+        <tr><td>we</td><td class="hi-b">είμαστε</td><td>EE-mas-te</td><td>Είμαστε φίλοι. (We are friends)</td></tr>
+        <tr><td>you (pl)</td><td class="hi-b">είστε</td><td>EE-ste</td><td>Είστε φοιτητές; (Are you students?)</td></tr>
+        <tr><td>they</td><td class="hi-b">είναι</td><td>EE-ne</td><td>Είναι από τη Ρωσία. (They are from Russia)</td></tr>
+      </table>
+      <div class="ex-b"><div class="gr">Είμαι ο Μοχάμεντ. Είμαι από την Αίγυπτο. Μένω στη Θεσσαλονίκη.</div><div class="pr">EE-me o Mo-HA-med. EE-me a-PO teen E-yi-pto. ME-no sti The-sa-lo-NEE-ki.</div><div class="en">I am Mohamed. I am from Egypt. I live in Thessaloniki.</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 Group A verbs — the -ω pattern</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">The pattern</div>Group A verbs end in <strong>-ω (no accent)</strong>. Keep the stem, change just the ending. This pattern works for hundreds of verbs!</div>
+      <div class="two-col">
+        <table>
+          <tr><th>Person</th><th>Ending</th></tr>
+          <tr><td>I (εγώ)</td><td class="hi-b">-ω</td></tr>
+          <tr><td>you (εσύ)</td><td class="hi-b">-εις</td></tr>
+          <tr><td>he/she (αυτός/ή)</td><td class="hi-b">-ει</td></tr>
+          <tr><td>we (εμείς)</td><td class="hi-b">-ουμε</td></tr>
+          <tr><td>you pl (εσείς)</td><td class="hi-b">-ετε</td></tr>
+          <tr><td>they (αυτοί)</td><td class="hi-b">-ουν</td></tr>
+        </table>
+        <div>
+          <p style="font-size:.8rem;color:var(--muted);margin-bottom:.5rem">Example: κάν<span class="hi-b">ω</span> (do/make)</p>
+          <table>
+            <tr><td>κάν-<span class="hi-b">ω</span></td><td>κάν-<span class="hi-b">ουμε</span></td></tr>
+            <tr><td>κάν-<span class="hi-b">εις</span></td><td>κάν-<span class="hi-b">ετε</span></td></tr>
+            <tr><td>κάν-<span class="hi-b">ει</span></td><td>κάν-<span class="hi-b">ουν</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <div style="margin-top:.75rem">
+        <div class="ex"><div class="gr">Τι κάνεις; — Διαβάζω.</div><div class="pr">tee KA-nis / thya-VA-zo</div><div class="en">What are you doing? — I'm studying.</div></div>
+        <div class="ex"><div class="gr">Δουλεύω σε ένα μαγαζί.</div><div class="pr">dou-LE-vo se E-na ma-ga-ZI</div><div class="en">I work in a shop.</div></div>
+        <div class="ex"><div class="gr">Μένουμε στην Αθήνα.</div><div class="pr">ME-nou-me steen a-THEE-na</div><div class="en">We live in Athens.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 Nouns and the definite article (The)</div>
+    <div class="block-body">
+      <div class="note">Every Greek noun has a gender: masculine (ο), feminine (η), or neuter (το). You must learn the article with every new word. There are no shortcuts!</div>
+      <table>
+        <tr><th>Gender</th><th>Article (the)</th><th>Typical noun ending</th><th>Examples</th></tr>
+        <tr><td>Masculine</td><td class="hi-b">ο</td><td>-ος, -ας, -ης</td><td>ο φίλ<span class="hi-b">ος</span>, ο άντρ<span class="hi-b">ας</span>, ο μαθητ<span class="hi-b">ής</span></td></tr>
+        <tr><td>Feminine</td><td class="hi-t">η</td><td>-α, -η</td><td>η φίλ<span class="hi-t">η</span>, η μαμ<span class="hi-t">ά</span>, η πόλ<span class="hi-t">η</span></td></tr>
+        <tr><td>Neuter</td><td class="hi-a">το</td><td>-ο, -ι, -μα</td><td>το σπίτ<span class="hi-a">ι</span>, το βιβλί<span class="hi-a">ο</span>, το όνομ<span class="hi-a">α</span></td></tr>
+      </table>
+      <div class="ex"><div class="gr">Ο Πέτρος είναι φοιτητής. Η Ζωή είναι φοιτήτρια.</div><div class="en">Petros is a (male) student. Zoi is a (female) student. — notice different endings for m/f!</div></div>
+    </div>
+  </div>
+
+  <div class="quiz"><div class="quiz-title">🎯 Unit 1 Quiz</div><div id="quiz-p1"></div><div class="quiz-score" id="score-p1"></div></div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     UNIT 2
+══════════════════════════════════ -->
+<div id="p2" class="page">
+<div class="lesson">
+  <div class="lesson-header">
+    <div class="lesson-unit">Unit 2 · Πού πάει η παρέα;</div>
+    <div class="lesson-title">Where is the group going?</div>
+    <div class="lesson-desc">This unit is about getting around and suggesting things. You learn a second type of verb (Group B), the 4 key prepositions, and — very importantly — how the article changes when a noun is the object of a sentence (accusative case).</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 What this lesson teaches</div>
+    <div class="block-body">
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="st"><strong>Subject vs Object</strong> — the single most important grammar concept in this book</div></div>
+        <div class="step"><div class="sn">2</div><div class="st"><strong>Group B1 verbs (-ώ with accent)</strong> — a different set of endings from Group A</div></div>
+        <div class="step"><div class="sn">3</div><div class="st"><strong>Prepositions: με / σε / για / από</strong> — with / in-at-to / for / from</div></div>
+        <div class="step"><div class="sn">4</div><div class="st"><strong>Accusative articles</strong> — ο→τον, η→την, το→το (used after prepositions and as objects)</div></div>
+        <div class="step"><div class="sn">5</div><div class="st"><strong>4 key irregular verbs</strong>: πάω, τρώω, λέω, ακούω</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-hard">🧠 Hard topic: Subject vs Object — the case system</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">The concept</div>In Greek, <strong>the article changes</strong> depending on whether the noun is doing the action (subject) or receiving it (object). This is called the <strong>case system</strong>.</div>
+      <div class="sentence">
+        <div class="sp"><div class="sw sw-s">Ο Ιβάν</div><div class="sr">SUBJECT (does it)</div></div>
+        <div class="sp"><div class="sw sw-v">περιμένει</div><div class="sr">VERB</div></div>
+        <div class="sp"><div class="sw sw-o">τη Ζωή</div><div class="sr">OBJECT (receives it)</div></div>
+      </div>
+      <div class="ex-b"><div class="gr">Ο Ιβάν περιμένει τη Ζωή.</div><div class="pr">O I-VAN pe-ri-ME-ni ti Zo-EE</div><div class="en">Ivan waits for Zoi. — Ο becomes stays ο (subject), η Ζωή → τη Ζωή (object)</div></div>
+      <table style="margin-top:.75rem">
+        <tr><th>Gender</th><th>Subject article</th><th>Object article</th><th>Noun change</th></tr>
+        <tr><td>Masculine</td><td class="hi-b">ο</td><td class="hi-a">τον</td><td>ο φίλ<span class="hi-b">ος</span> → τον φίλ<span class="hi-a">ο</span></td></tr>
+        <tr><td>Feminine</td><td class="hi-b">η</td><td class="hi-a">την / τη</td><td>η φίλ<span class="hi-b">η</span> → τη φίλ<span class="hi-a">η</span></td></tr>
+        <tr><td>Neuter</td><td class="hi-b">το</td><td class="hi-a">το</td><td>το παιδ<span class="hi-b">ί</span> → same!</td></tr>
+        <tr><td>Masc. plural</td><td class="hi-b">οι</td><td class="hi-a">τους</td><td>οι φίλοι → τους φίλ<span class="hi-a">ους</span></td></tr>
+        <tr><td>Fem. plural</td><td class="hi-b">οι</td><td class="hi-a">τις</td><td>οι φίλες → τις φίλ<span class="hi-a">ες</span></td></tr>
+        <tr><td>Neut. plural</td><td class="hi-b">τα</td><td class="hi-a">τα</td><td>same!</td></tr>
+      </table>
+      <div class="note">Neuter nouns NEVER change between subject and object — they are always the same. That's one less thing to worry about!</div>
+      <div class="sentence">
+        <div class="sp"><div class="sw sw-s">Η Ζωή</div><div class="sr">SUBJECT (η)</div></div>
+        <div class="sp"><div class="sw sw-v">βλέπει</div><div class="sr">VERB</div></div>
+        <div class="sp"><div class="sw sw-o">τον Πέτρο</div><div class="sr">OBJECT (τον)</div></div>
+      </div>
+      <div class="ex-b"><div class="gr">Η Ζωή βλέπει τον Πέτρο.</div><div class="en">Zoi sees Petros. — η stays, ο Πέτρος → τον Πέτρο</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 Group B1 verbs — ending in -ώ (WITH accent)</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">How to spot them</div>If the verb ends in <strong>-ώ with an accent mark</strong>, it's Group B1. The endings are different from Group A!</div>
+      <div class="two-col">
+        <table>
+          <tr><th>Person</th><th>Ending</th><th>μιλώ</th></tr>
+          <tr><td>I</td><td class="hi-t">-ώ</td><td>μιλ-ώ</td></tr>
+          <tr><td>you</td><td class="hi-t">-άς</td><td>μιλ-άς</td></tr>
+          <tr><td>he/she</td><td class="hi-t">-ά</td><td>μιλ-ά</td></tr>
+          <tr><td>we</td><td class="hi-t">-άμε</td><td>μιλ-άμε</td></tr>
+          <tr><td>you pl</td><td class="hi-t">-άτε</td><td>μιλ-άτε</td></tr>
+          <tr><td>they</td><td class="hi-t">-άνε</td><td>μιλ-άνε</td></tr>
+        </table>
+        <div>
+          <p style="font-size:.8rem;color:var(--muted);margin-bottom:.4rem">Common B1 verbs to know:</p>
+          <div class="vocab-grid">
+            <div class="vcard"><div class="vgr">μιλώ</div><div class="ven">to speak</div></div>
+            <div class="vcard"><div class="vgr">αγαπώ</div><div class="ven">to love</div></div>
+            <div class="vcard"><div class="vgr">περνώ</div><div class="ven">to pass/spend</div></div>
+            <div class="vcard"><div class="vgr">ρωτώ</div><div class="ven">to ask</div></div>
+            <div class="vcard"><div class="vgr">πεινώ</div><div class="ven">to be hungry</div></div>
+            <div class="vcard"><div class="vgr">διψώ</div><div class="ven">to be thirsty</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ Memorise: 4 key prepositions</div>
+    <div class="block-body">
+      <div class="note">After με, σε, για, από — the article must be in the ACCUSATIVE form (τον/την/το).</div>
+      <table>
+        <tr><th>Preposition</th><th>Meaning</th><th>Full example</th></tr>
+        <tr><td class="hi-t">με</td><td>with</td><td>Πάω <b>με τον</b> φίλο μου. (I go with my friend)</td></tr>
+        <tr><td class="hi-t">σε → στον/στην/στο</td><td>in / at / to</td><td>Μένω <b>στην</b> Αθήνα. (I live in Athens)</td></tr>
+        <tr><td class="hi-t">για</td><td>for</td><td>Αυτό είναι <b>για</b> σένα. (This is for you)</td></tr>
+        <tr><td class="hi-t">από</td><td>from</td><td>Είμαι <b>από την</b> Αίγυπτο. (I am from Egypt)</td></tr>
+      </table>
+      <div class="note">σε + τον = στον · σε + την = στην · σε + το = στο. These three contract into one word!</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ Memorise: 4 irregular verbs</div>
+    <div class="block-body">
+      <table>
+        <tr><th>Verb</th><th>I</th><th>you</th><th>he/she</th><th>we</th></tr>
+        <tr><td class="hi-r">πάω (go)</td><td>πάω</td><td>πας</td><td>πάει</td><td>πάμε</td></tr>
+        <tr><td class="hi-r">τρώω (eat)</td><td>τρώω</td><td>τρως</td><td>τρώει</td><td>τρώμε</td></tr>
+        <tr><td class="hi-r">λέω (say)</td><td>λέω</td><td>λες</td><td>λέει</td><td>λέμε</td></tr>
+        <tr><td class="hi-r">ακούω (hear)</td><td>ακούω</td><td>ακούς</td><td>ακούει</td><td>ακούμε</td></tr>
+      </table>
+      <div class="ex-r"><div class="gr">Πού πας; — Πάω στην ταβέρνα με τον Πέτρο.</div><div class="pr">pou PAS / PA-o steen ta-VER-na me ton PE-tro</div><div class="en">Where are you going? — I'm going to the taverna with Petros.</div></div>
+    </div>
+  </div>
+
+  <div class="quiz"><div class="quiz-title">🎯 Unit 2 Quiz</div><div id="quiz-p2"></div><div class="quiz-score" id="score-p2"></div></div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     UNIT 3
+══════════════════════════════════ -->
+<div id="p3" class="page">
+<div class="lesson">
+  <div class="lesson-header">
+    <div class="lesson-unit">Unit 3 · Στο σπίτι</div>
+    <div class="lesson-title">At Home</div>
+    <div class="lesson-desc">This unit is about your home, family, and people around you. You learn how to make nouns plural, how to say "my / your / his / her" (possessives), and the personal pronouns that replace objects in a sentence.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 What this lesson teaches</div>
+    <div class="block-body">
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="st"><strong>Plural nouns</strong> — how to turn "friend" into "friends" (different by gender)</div></div>
+        <div class="step"><div class="sn">2</div><div class="st"><strong>Possessives (μου/σου/του…)</strong> — my / your / his / her — always after the noun!</div></div>
+        <div class="step"><div class="sn">3</div><div class="st"><strong>Personal object pronouns (τον/την/το/τους/τις/τα)</strong> — replace the object to avoid repetition</div></div>
+        <div class="step"><div class="sn">4</div><div class="st"><strong>Family vocabulary</strong> — mother, father, siblings, children</div></div>
+        <div class="step"><div class="sn">5</div><div class="st"><strong>Question words</strong> — ποιος/τι/πού/πότε/γιατί/πώς/πόσο</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 Plural noun endings by gender</div>
+    <div class="block-body">
+      <table>
+        <tr><th>Gender</th><th>Singular ends in</th><th>→ Plural ends in</th><th>Example</th></tr>
+        <tr><td>Masculine</td><td>-ος</td><td class="hi-t">-οι</td><td>ο φίλ<b>ος</b> → οι φίλ<span class="hi-t">οι</span></td></tr>
+        <tr><td>Masculine</td><td>-ας / -ης</td><td class="hi-t">-ες</td><td>ο άντρ<b>ας</b> → οι άντρ<span class="hi-t">ες</span></td></tr>
+        <tr><td>Feminine</td><td>-α / -η</td><td class="hi-t">-ες</td><td>η φίλ<b>η</b> → οι φίλ<span class="hi-t">ες</span></td></tr>
+        <tr><td>Neuter</td><td>-ο</td><td class="hi-t">-α</td><td>το σπίτ<b>ι</b> → τα σπίτ<span class="hi-t">α</span></td></tr>
+        <tr><td>Neuter</td><td>-ι</td><td class="hi-t">-ια / -ιά</td><td>το παιδ<b>ί</b> → τα παιδ<span class="hi-t">ιά</span></td></tr>
+        <tr><td>Neuter</td><td>-μα</td><td class="hi-t">-ματα</td><td>το όνομ<b>α</b> → τα ονόμ<span class="hi-t">ατα</span></td></tr>
+      </table>
+      <div class="ex"><div class="gr">Ο φίλος → οι φίλοι · η φίλη → οι φίλες · το παιδί → τα παιδιά</div><div class="en">The friend (m) → friends · the friend (f) → friends · the child → children</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ Memorise: Possessives — always AFTER the noun!</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">Word order rule</div>In English: <strong>MY friend</strong>. In Greek: <strong>ο φίλος ΜΟΥ</strong> — the possessive comes AFTER the noun. Always.</div>
+      <table>
+        <tr><th>Greek</th><th>English</th><th>Example</th><th>Translation</th></tr>
+        <tr><td class="hi-t">μου</td><td>my</td><td>ο φίλος <b>μου</b></td><td>my friend</td></tr>
+        <tr><td class="hi-t">σου</td><td>your</td><td>η μαμά <b>σου</b></td><td>your mum</td></tr>
+        <tr><td class="hi-t">του</td><td>his</td><td>το σπίτι <b>του</b></td><td>his house</td></tr>
+        <tr><td class="hi-t">της</td><td>her</td><td>η αδελφή <b>της</b></td><td>her sister</td></tr>
+        <tr><td class="hi-t">μας</td><td>our</td><td>η οικογένεια <b>μας</b></td><td>our family</td></tr>
+        <tr><td class="hi-t">σας</td><td>your (pl)</td><td>ο δάσκαλος <b>σας</b></td><td>your teacher</td></tr>
+        <tr><td class="hi-t">τους</td><td>their</td><td>τα παιδιά <b>τους</b></td><td>their children</td></tr>
+      </table>
+      <div class="ex"><div class="gr">Ο αδελφός μου μένει στο Λονδίνο. Η μητέρα του είναι γιατρός.</div><div class="pr">o a-thel-FOS mou ME-ni sto lon-DEE-no. i mi-TE-ra tou EE-ne ya-TROS</div><div class="en">My brother lives in London. His mother is a doctor.</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ Memorise: Family vocabulary</div>
+    <div class="block-body">
+      <div class="vocab-grid">
+        <div class="vcard"><div class="vgr">ο πατέρας</div><div class="ven">father</div><div class="vpr">o pa-TE-ras</div></div>
+        <div class="vcard"><div class="vgr">η μητέρα</div><div class="ven">mother</div><div class="vpr">i mi-TE-ra</div></div>
+        <div class="vcard"><div class="vgr">ο αδελφός</div><div class="ven">brother</div><div class="vpr">o a-thel-FOS</div></div>
+        <div class="vcard"><div class="vgr">η αδελφή</div><div class="ven">sister</div><div class="vpr">i a-thel-FI</div></div>
+        <div class="vcard"><div class="vgr">ο παππούς</div><div class="ven">grandfather</div><div class="vpr">o pa-POOS</div></div>
+        <div class="vcard"><div class="vgr">η γιαγιά</div><div class="ven">grandmother</div><div class="vpr">i ya-YA</div></div>
+        <div class="vcard"><div class="vgr">το παιδί</div><div class="ven">child</div><div class="vpr">to pe-THI</div></div>
+        <div class="vcard"><div class="vgr">ο γιος</div><div class="ven">son</div><div class="vpr">o yos</div></div>
+        <div class="vcard"><div class="vgr">η κόρη</div><div class="ven">daughter</div><div class="vpr">i KO-ri</div></div>
+        <div class="vcard"><div class="vgr">ο σύζυγος</div><div class="ven">husband</div><div class="vpr">o SI-zi-gos</div></div>
+        <div class="vcard"><div class="vgr">η σύζυγος</div><div class="ven">wife</div><div class="vpr">i SI-zi-gos</div></div>
+        <div class="vcard"><div class="vgr">ο φίλος / η φίλη</div><div class="ven">friend m/f</div><div class="vpr">o FI-los / i FI-li</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 Question words</div>
+    <div class="block-body">
+      <table>
+        <tr><th>Greek</th><th>Say it</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td class="hi-b">ποιος / ποια / ποιο;</td><td>PYos/PYa/PYo</td><td>who / which</td><td>Ποιος είναι αυτός; (Who is he?)</td></tr>
+        <tr><td class="hi-b">τι;</td><td>tee</td><td>what</td><td>Τι κάνεις; (What are you doing?)</td></tr>
+        <tr><td class="hi-b">πού;</td><td>pou</td><td>where</td><td>Πού μένεις; (Where do you live?)</td></tr>
+        <tr><td class="hi-b">πότε;</td><td>PO-te</td><td>when</td><td>Πότε έρχεσαι; (When are you coming?)</td></tr>
+        <tr><td class="hi-b">γιατί;</td><td>ya-TEE</td><td>why</td><td>Γιατί δεν έρχεσαι; (Why aren't you coming?)</td></tr>
+        <tr><td class="hi-b">πώς;</td><td>pos</td><td>how</td><td>Πώς πας στη δουλειά; (How do you get to work?)</td></tr>
+        <tr><td class="hi-b">πόσο / πόσοι;</td><td>PO-so/PO-si</td><td>how much/many</td><td>Πόσα παιδιά έχεις; (How many children do you have?)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="quiz"><div class="quiz-title">🎯 Unit 3 Quiz</div><div id="quiz-p3"></div><div class="quiz-score" id="score-p3"></div></div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     UNIT 4
+══════════════════════════════════ -->
+<div id="p4" class="page">
+<div class="lesson">
+  <div class="lesson-header">
+    <div class="lesson-unit">Unit 4 · Βγαίνουμε έξω</div>
+    <div class="lesson-title">Going Out</div>
+    <div class="lesson-desc">This unit is about ordering food and drink, giving opinions, and comparing things. You learn adjectives (which must match the noun gender), how to say "more/most", and a third verb group (B2) used for calling, driving, and thanking.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 What this lesson teaches</div>
+    <div class="block-body">
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="st"><strong>Adjectives</strong> — describing words that must change ending to match the noun's gender</div></div>
+        <div class="step"><div class="sn">2</div><div class="st"><strong>Comparatives (πιο)</strong> — more expensive, the most beautiful, etc.</div></div>
+        <div class="step"><div class="sn">3</div><div class="st"><strong>Group B2 verbs (-ώ with different endings)</strong> — τηλεφωνώ, μπορώ, αργώ, ευχαριστώ</div></div>
+        <div class="step"><div class="sn">4</div><div class="st"><strong>Ordering at a café</strong> — ένας/μία/ένα (a/an), θα ήθελα (I would like), μου αρέσει (I like)</div></div>
+        <div class="step"><div class="sn">5</div><div class="st"><strong>Numbers 100 to 1,000,000</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-hard">🧠 Hard topic: Adjectives must agree with the noun</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">The rule</div>Every adjective has 3 forms — masculine / feminine / neuter. You must use the form that <strong>matches the noun's gender</strong>.</div>
+      <table>
+        <tr><th>Masculine</th><th>Feminine</th><th>Neuter</th><th>Meaning</th></tr>
+        <tr><td>καλ<span class="hi-r">ός</span></td><td>καλ<span class="hi-r">ή</span></td><td>καλ<span class="hi-r">ό</span></td><td>good</td></tr>
+        <tr><td>ωραί<span class="hi-r">ος</span></td><td>ωραί<span class="hi-r">α</span></td><td>ωραί<span class="hi-r">ο</span></td><td>nice / beautiful</td></tr>
+        <tr><td>μεγάλ<span class="hi-r">ος</span></td><td>μεγάλ<span class="hi-r">η</span></td><td>μεγάλ<span class="hi-r">ο</span></td><td>big</td></tr>
+        <tr><td>μικρ<span class="hi-r">ός</span></td><td>μικρ<span class="hi-r">ή</span></td><td>μικρ<span class="hi-r">ό</span></td><td>small</td></tr>
+        <tr><td>ακριβ<span class="hi-r">ός</span></td><td>ακριβ<span class="hi-r">ή</span></td><td>ακριβ<span class="hi-r">ό</span></td><td>expensive</td></tr>
+        <tr><td>φθην<span class="hi-r">ός</span></td><td>φθην<span class="hi-r">ή</span></td><td>φθην<span class="hi-r">ό</span></td><td>cheap</td></tr>
+        <tr><td>νόστιμ<span class="hi-r">ος</span></td><td>νόστιμ<span class="hi-r">η</span></td><td>νόστιμ<span class="hi-r">ο</span></td><td>tasty</td></tr>
+        <tr><td>ζεστ<span class="hi-r">ός</span></td><td>ζεστ<span class="hi-r">ή</span></td><td>ζεστ<span class="hi-r">ό</span></td><td>hot/warm</td></tr>
+      </table>
+      <div class="ex-r"><div class="gr">ο καλός φίλος · η καλή φίλη · το καλό παιδί</div><div class="en">the good friend (m) · the good friend (f) · the good child (n) — adjective changes, noun stays</div></div>
+      <div class="ex-r"><div class="gr">Ένας ζεστός καφές, παρακαλώ!</div><div class="pr">E-nas ze-STOS ka-FES, pa-ra-ka-LO</div><div class="en">One hot coffee, please! — masculine noun, masculine adjective</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 Comparatives — πιο = more</div>
+    <div class="block-body">
+      <table>
+        <tr><th>Form</th><th>Structure</th><th>Example</th><th>Translation</th></tr>
+        <tr><td>Comparative (more)</td><td class="hi-r">πιο + adjective</td><td>πιο ακριβό</td><td>more expensive</td></tr>
+        <tr><td>Superlative (most)</td><td class="hi-r">το/η/ο πιο + adj</td><td>το πιο ακριβό</td><td>the most expensive</td></tr>
+        <tr><td>Than</td><td class="hi-r">πιο … από</td><td>πιο φθηνό από…</td><td>cheaper than…</td></tr>
+      </table>
+      <div class="ex-r"><div class="gr">Αυτό το εστιατόριο είναι πιο ακριβό από εκείνο.</div><div class="pr">af-TO to es-tia-TO-rio EE-ne PYO a-kri-VO a-PO e-KEE-no</div><div class="en">This restaurant is more expensive than that one.</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 Group B2 verbs — third verb pattern</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">How to spot them</div>These also end in <strong>-ώ with accent</strong> BUT have different endings from B1. The "you" form ends in <strong>-είς</strong> not -άς.</div>
+      <table>
+        <tr><th>Person</th><th>B1 ending</th><th>B2 ending</th><th>τηλεφωνώ (B2)</th></tr>
+        <tr><td>I</td><td>-ώ</td><td class="hi-r">-ώ</td><td>τηλεφων-ώ</td></tr>
+        <tr><td>you</td><td>-άς</td><td class="hi-r">-είς</td><td>τηλεφων-<span class="hi-r">είς</span></td></tr>
+        <tr><td>he/she</td><td>-ά</td><td class="hi-r">-εί</td><td>τηλεφων-<span class="hi-r">εί</span></td></tr>
+        <tr><td>we</td><td>-άμε</td><td class="hi-r">-ούμε</td><td>τηλεφων-<span class="hi-r">ούμε</span></td></tr>
+        <tr><td>you pl</td><td>-άτε</td><td class="hi-r">-είτε</td><td>τηλεφων-<span class="hi-r">είτε</span></td></tr>
+        <tr><td>they</td><td>-άνε</td><td class="hi-r">-ούν</td><td>τηλεφων-<span class="hi-r">ούν</span></td></tr>
+      </table>
+      <div class="note">Key B2 verbs: μπορώ (can), αργώ (be late), ευχαριστώ (thank), παρακαλώ (please/welcome), οδηγώ (drive), συμφωνώ (agree)</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ Memorise: Ordering and expressing likes</div>
+    <div class="block-body">
+      <table>
+        <tr><th>Greek</th><th>Pronunciation</th><th>Meaning</th></tr>
+        <tr><td>Θα ήθελα…</td><td>tha I-the-la</td><td>I would like… (polite order)</td></tr>
+        <tr><td>Παρακαλώ, έναν/μία/ένα…</td><td>pa-ra-ka-LO</td><td>Please, one… (m/f/n)</td></tr>
+        <tr><td>Μου αρέσει / Μου αρέσουν</td><td>mou a-RE-si / a-RE-soun</td><td>I like it / I like them</td></tr>
+        <tr><td>Δεν μου αρέσει</td><td>then mou a-RE-si</td><td>I don't like it</td></tr>
+        <tr><td>Πόσο κάνει;</td><td>PO-so KA-ni</td><td>How much does it cost?</td></tr>
+      </table>
+      <div class="ex-a"><div class="gr">Θα ήθελα έναν καφέ σκέτο, παρακαλώ.</div><div class="pr">tha I-the-la E-nan ka-FE SKE-to, pa-ra-ka-LO</div><div class="en">I would like a black coffee please. (masculine noun → έναν)</div></div>
+    </div>
+  </div>
+
+  <div class="quiz"><div class="quiz-title">🎯 Unit 4 Quiz</div><div id="quiz-p4"></div><div class="quiz-score" id="score-p4"></div></div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     UNIT 5 REVIEW
+══════════════════════════════════ -->
+<div id="p5" class="page">
+<div class="lesson">
+  <div class="lesson-header">
+    <div class="lesson-unit">Unit 5 · Επανάληψη Α΄</div>
+    <div class="lesson-title">Review A — Units 1 to 4</div>
+    <div class="lesson-desc">No new grammar! This unit consolidates everything from Units 1–4. Use this as your checkpoint. If you understand everything here, you're ready for Units 6 and 7.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 Everything covered so far</div>
+    <div class="block-body">
+      <table>
+        <tr><th>Topic</th><th>Key point</th><th>Quick example</th></tr>
+        <tr><td>Greetings</td><td>Formal vs informal</td><td>Γεια σου (friends) / Γεια σας (formal)</td></tr>
+        <tr><td>είμαι</td><td>6 forms — all irregular</td><td>είμαι / είσαι / είναι / είμαστε / είστε / είναι</td></tr>
+        <tr><td>Group A verbs</td><td>-ω / -εις / -ει / -ουμε / -ετε / -ουν</td><td>κάνω, γράφω, διαβάζω, μένω</td></tr>
+        <tr><td>Group B1 verbs</td><td>-ώ / -άς / -ά / -άμε / -άτε / -άνε</td><td>μιλώ, αγαπώ, περνώ</td></tr>
+        <tr><td>Group B2 verbs</td><td>-ώ / -είς / -εί / -ούμε / -είτε / -ούν</td><td>τηλεφωνώ, μπορώ, αργώ</td></tr>
+        <tr><td>Articles (subject)</td><td>ο / η / το (sing) · οι / οι / τα (pl)</td><td>ο φίλος · η φίλη · το παιδί</td></tr>
+        <tr><td>Articles (object)</td><td>τον / την / το (sing) · τους / τις / τα (pl)</td><td>βλέπω τον φίλο / τη φίλη / το παιδί</td></tr>
+        <tr><td>Prepositions</td><td>με / σε→στον/στην/στο / για / από</td><td>Είμαι από την Αίγυπτο</td></tr>
+        <tr><td>Possessives</td><td>μου/σου/του/της/μας/σας/τους — AFTER noun</td><td>ο φίλος μου</td></tr>
+        <tr><td>Plural nouns</td><td>Different endings by gender</td><td>-οι / -ες / -α / -ιά / -ματα</td></tr>
+        <tr><td>Adjectives</td><td>3 gender forms, before noun</td><td>ο καλός / η καλή / το καλό</td></tr>
+        <tr><td>Comparatives</td><td>πιο + adjective</td><td>πιο ακριβό, το πιο ωραίο</td></tr>
+        <tr><td>Irregular verbs</td><td>πάω, τρώω, λέω, ακούω</td><td>full tables above</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ The most common mistakes to avoid</div>
+    <div class="block-body">
+      <div class="ex-r"><div class="gr">❌ Ο Πέτρος βλέπει ο φίλος. ✅ Ο Πέτρος βλέπει τον φίλο.</div><div class="en">The object must use accusative article (τον not ο), and noun changes too (φίλο not φίλος)</div></div>
+      <div class="ex-r"><div class="gr">❌ Ο καλή φίλη. ✅ Η καλή φίλη.</div><div class="en">Article AND adjective must match the noun gender — φίλη is feminine so η and καλή</div></div>
+      <div class="ex-r"><div class="gr">❌ Μου φίλος. ✅ Ο φίλος μου.</div><div class="en">Possessive comes AFTER the noun, not before</div></div>
+      <div class="ex-r"><div class="gr">❌ Μένω σε Αθήνα. ✅ Μένω στην Αθήνα.</div><div class="en">σε + την = στην — they contract. And cities are usually feminine!</div></div>
+    </div>
+  </div>
+
+  <div class="quiz"><div class="quiz-title">🎯 Review Quiz — Units 1–4</div><div id="quiz-p5"></div><div class="quiz-score" id="score-p5"></div></div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     UNIT 6
+══════════════════════════════════ -->
+<div id="p6" class="page">
+<div class="lesson">
+  <div class="lesson-header">
+    <div class="lesson-unit">Unit 6 · Κάθε μέρα</div>
+    <div class="lesson-title">Every Day</div>
+    <div class="lesson-desc">This unit covers daily routines, telling the time, days/months/seasons, and how to talk about possession using "of" (the genitive case). You also learn a special type of verb that describes actions done to yourself — like sleeping, getting dressed, and getting up.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 What this lesson teaches</div>
+    <div class="block-body">
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="st"><strong>-ομαι / -αμαι verbs</strong> — reflexive verbs for daily routine: κοιμάμαι, σηκώνομαι, ντύνομαι</div></div>
+        <div class="step"><div class="sn">2</div><div class="st"><strong>Time expressions</strong> — telling the time + frequency words (always/usually/never)</div></div>
+        <div class="step"><div class="sn">3</div><div class="st"><strong>Days, months, seasons</strong> — with the correct article for each</div></div>
+        <div class="step"><div class="sn">4</div><div class="st"><strong>Genitive case (of)</strong> — showing possession: "George's birthday" = τα γενέθλια του Γιώργου</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 Verbs ending in -ομαι / -αμαι</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">What are these?</div>These verbs describe things you do to yourself. They look unusual but follow a pattern. The "you" form ends in <strong>-σαι</strong> or <strong>-εσαι</strong>.</div>
+      <table>
+        <tr><th>Verb</th><th>Meaning</th><th>I</th><th>you</th><th>he/she</th><th>we</th></tr>
+        <tr><td>κοιμάμαι</td><td>sleep</td><td>κοιμάμαι</td><td>κοιμάσαι</td><td>κοιμάται</td><td>κοιμόμαστε</td></tr>
+        <tr><td>σηκώνομαι</td><td>get up</td><td>σηκώνομαι</td><td>σηκώνεσαι</td><td>σηκώνεται</td><td>σηκωνόμαστε</td></tr>
+        <tr><td>ντύνομαι</td><td>get dressed</td><td>ντύνομαι</td><td>ντύνεσαι</td><td>ντύνεται</td><td>ντυνόμαστε</td></tr>
+        <tr><td>θυμάμαι</td><td>remember</td><td>θυμάμαι</td><td>θυμάσαι</td><td>θυμάται</td><td>θυμόμαστε</td></tr>
+        <tr><td>λούζομαι</td><td>wash hair</td><td>λούζομαι</td><td>λούζεσαι</td><td>λούζεται</td><td>λουζόμαστε</td></tr>
+      </table>
+      <div class="ex"><div class="gr">Κοιμάμαι στις 11 το βράδυ και σηκώνομαι στις 7 το πρωί.</div><div class="pr">koi-MA-me stis en-DE-ka to VRA-thi ke si-KO-no-me stis ep-TA to pro-I</div><div class="en">I sleep at 11 at night and get up at 7 in the morning.</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ Memorise: Time expressions</div>
+    <div class="block-body">
+      <table>
+        <tr><th>Greek</th><th>Pronunciation</th><th>Meaning</th><th>Position in sentence</th></tr>
+        <tr><td class="hi-t">πάντα</td><td>PAN-da</td><td>always</td><td>before or after verb</td></tr>
+        <tr><td class="hi-t">συνήθως</td><td>si-NI-thos</td><td>usually</td><td>before or after verb</td></tr>
+        <tr><td class="hi-t">συχνά</td><td>sih-NA</td><td>often</td><td>before or after verb</td></tr>
+        <tr><td class="hi-t">μερικές φορές</td><td>me-ri-KES fo-RES</td><td>sometimes</td><td>before or after verb</td></tr>
+        <tr><td class="hi-t">σπάνια</td><td>SPA-nya</td><td>rarely</td><td>before or after verb</td></tr>
+        <tr><td class="hi-r">ποτέ (δεν)</td><td>po-TE</td><td>never</td><td>ALWAYS with δεν: δεν … ποτέ</td></tr>
+      </table>
+      <div class="ex"><div class="gr">Πάντα πίνω καφέ το πρωί. Ποτέ δεν τρώω αργά το βράδυ.</div><div class="en">I always drink coffee in the morning. I never eat late at night.</div></div>
+      <hr>
+      <p style="font-size:.82rem;font-weight:600;margin:.6rem 0 .3rem">Telling the time:</p>
+      <table>
+        <tr><td>Τι ώρα είναι;</td><td>tee O-ra EE-ne</td><td>What time is it?</td></tr>
+        <tr><td>Είναι η 1 / Είναι 2</td><td>EE-ne i MYA / EE-ne DYO</td><td>It is 1 o'clock / 2 o'clock</td></tr>
+        <tr><td>Στη 1 / Στις 2</td><td>sti MYA / stis DYO</td><td>At 1 / At 2 (η 1 is feminine!)</td></tr>
+        <tr><td>το πρωί / το μεσημέρι / το απόγευμα / το βράδυ</td><td>—</td><td>morning / midday / afternoon / evening</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-hard">🧠 Hard topic: Genitive case — showing possession</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">What is the genitive?</div>In English we say "George's birthday" or "the page of the book". In Greek, both of these use the <strong>genitive case</strong> — the article and noun ending both change.</div>
+      <table>
+        <tr><th>Gender</th><th>Subject form</th><th>Genitive form (of…)</th><th>Full example</th></tr>
+        <tr><td>Masc. -ος</td><td>ο Γιώργ<b>ος</b></td><td>του Γιώργ<span class="hi-t">ου</span></td><td>τα γενέθλια <b>του Γιώργου</b> = George's birthday</td></tr>
+        <tr><td>Masc. -ης</td><td>ο Δημήτρ<b>ης</b></td><td>του Δημήτρ<span class="hi-t">η</span></td><td>η γιορτή <b>του Δημήτρη</b></td></tr>
+        <tr><td>Masc. -ας</td><td>ο Αντρέ<b>ας</b></td><td>του Αντρέ<span class="hi-t">α</span></td><td>το σπίτι <b>του Αντρέα</b></td></tr>
+        <tr><td>Fem. -α/-η</td><td>η Δήμητρ<b>α</b></td><td>της Δήμητρ<span class="hi-t">ας</span></td><td>η αδελφή <b>της Δήμητρας</b></td></tr>
+        <tr><td>Fem. -η</td><td>η Θεσσαλονίκ<b>η</b></td><td>της Θεσσαλονίκ<span class="hi-t">ης</span></td><td>η γιορτή <b>της Θεσσαλονίκης</b></td></tr>
+        <tr><td>Neut. -ο</td><td>το βιβλί<b>ο</b></td><td>του βιβλί<span class="hi-t">ου</span></td><td>η σελίδα <b>του βιβλίου</b> = the page of the book</td></tr>
+        <tr><td>Neut. -ι</td><td>το παιδ<b>ί</b></td><td>του παιδι<span class="hi-t">ού</span></td><td>το όνομα <b>του παιδιού</b> = the child's name</td></tr>
+        <tr><td>Neut. -μα</td><td>το μάθημ<b>α</b></td><td>του μαθήμ<span class="hi-t">ατος</span></td><td>το τέλος <b>του μαθήματος</b> = end of the lesson</td></tr>
+      </table>
+      <div class="ex-p"><div class="gr">Τα γενέθλια του Γιώργου είναι στις 26 Οκτωβρίου.</div><div class="pr">ta ye-NE-thlia tou YOR-gou EE-ne stis 26 ok-TO-vrio</div><div class="en">George's birthday is on 26 October.</div></div>
+      <div class="ex-p"><div class="gr">Το τέλος του μαθήματος είναι στη 1.</div><div class="pr">to TE-los tou ma-THI-ma-tos EE-ne sti MYA</div><div class="en">The end of the lesson is at 1 o'clock.</div></div>
+    </div>
+  </div>
+
+  <div class="quiz"><div class="quiz-title">🎯 Unit 6 Quiz</div><div id="quiz-p6"></div><div class="quiz-score" id="score-p6"></div></div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     UNIT 7
+══════════════════════════════════ -->
+<div id="p7" class="page">
+<div class="lesson">
+  <div class="lesson-header">
+    <div class="lesson-unit">Unit 7 · Στην αγορά</div>
+    <div class="lesson-title">At the Market / Shopping</div>
+    <div class="lesson-desc">This is the most grammar-heavy unit. It introduces the <strong>subjunctive mood</strong> — the form verbs take after να, θέλω να, πρέπει να, μπορώ να. Every verb changes its stem or ending in a specific way. Master this and your Greek takes a huge leap forward.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-learn">📖 What this lesson teaches</div>
+    <div class="block-body">
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="st"><strong>Shopping vocabulary</strong> — at the market, supermarket, quantities, prices</div></div>
+        <div class="step"><div class="sn">2</div><div class="st"><strong>Trigger words for subjunctive</strong> — θέλω να / πρέπει να / μπορώ να / για να</div></div>
+        <div class="step"><div class="sn">3</div><div class="st"><strong>Group A stem changes</strong> — -ζω→-σω, -φω→-ψω, -χω→-ξω, -νω→-σω</div></div>
+        <div class="step"><div class="sn">4</div><div class="st"><strong>Group B subjunctive</strong> — add -ήσ- before the ending</div></div>
+        <div class="step"><div class="sn">5</div><div class="st"><strong>6 irregular subjunctive forms</strong> — must be memorised individually</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-hard">🧠 Hard topic: The Subjunctive — step by step</div>
+    <div class="block-body">
+      <div class="rule"><div class="rt">What is the subjunctive?</div>It is the verb form used after <strong>να</strong>. Think of it as the "to do" form — but in Greek the verb changes its ending AND sometimes its stem.</div>
+
+      <p style="font-size:.85rem;font-weight:600;margin:.75rem 0 .4rem">Step 1 — spot the trigger word (these always come before να)</p>
+      <span class="trigger">θέλω <strong>να</strong> — I want to…</span>
+      <span class="trigger">πρέπει <strong>να</strong> — I must / have to…</span>
+      <span class="trigger">μπορώ <strong>να</strong> — I can / May I…</span>
+      <span class="trigger">μπορείς <strong>να</strong> — Can you…</span>
+      <span class="trigger">δεν θέλω <strong>να</strong> — I don't want to…</span>
+      <span class="trigger">για <strong>να</strong> — in order to…</span>
+
+      <div class="note">Every time you see να — the very next verb must be in the subjunctive form. No exceptions!</div>
+
+      <p style="font-size:.85rem;font-weight:600;margin:.75rem 0 .4rem">Step 2 — is it one of the 6 irregulars?</p>
+      <div class="mem-grid">
+        <div class="mem-card"><div class="mc-gr">λέω → να <span style="color:var(--red)">πω</span></div><div class="mc-sub">to say</div><div class="mc-en">completely new word</div><div class="mc-tip">just memorise it!</div></div>
+        <div class="mem-card"><div class="mc-gr">έρχομαι → να <span style="color:var(--red)">έρθω</span></div><div class="mc-sub">to come</div><div class="mc-en">ends in -μαι, special form</div></div>
+        <div class="mem-card"><div class="mc-gr">τρώω → να <span style="color:var(--red)">φάω</span></div><div class="mc-sub">to eat</div><div class="mc-en">think: φαγητό = food!</div></div>
+        <div class="mem-card"><div class="mc-gr">βλέπω → να <span style="color:var(--red)">δω</span></div><div class="mc-sub">to see</div><div class="mc-en">completely new word</div></div>
+        <div class="mem-card"><div class="mc-gr">πηγαίνω → να <span style="color:var(--red)">πάω</span></div><div class="mc-sub">to go</div><div class="mc-en">think: πάμε! = let's go!</div></div>
+        <div class="mem-card"><div class="mc-gr">πίνω → να <span style="color:var(--red)">πιω</span></div><div class="mc-sub">to drink</div><div class="mc-en">drops the ν</div></div>
+      </div>
+
+      <p style="font-size:.85rem;font-weight:600;margin:.75rem 0 .4rem">Step 3 — Group A: change the stem ending</p>
+      <table>
+        <tr><th>Present ends in</th><th>Subjunctive stem ends in</th><th>Example</th></tr>
+        <tr><td>-ζω</td><td class="hi-p">-σ-</td><td>διαβάζω → να διαβάσω (to read/study)</td></tr>
+        <tr><td>-φω</td><td class="hi-p">-ψ-</td><td>γράφω → να γράψω (to write)</td></tr>
+        <tr><td>-χω / -κω / -γω</td><td class="hi-p">-ξ-</td><td>ανοίγω → να ανοίξω (to open)</td></tr>
+        <tr><td>-νω</td><td class="hi-p">-σ-</td><td>πληρώνω → να πληρώσω (to pay)</td></tr>
+        <tr><td>-νω (some)</td><td class="hi-p">drop ν</td><td>φέρνω → να φέρω (to bring) · παίρνω → να πάρω (to take)</td></tr>
+      </table>
+
+      <p style="font-size:.85rem;font-weight:600;margin:.75rem 0 .4rem">Step 4 — Group B: just add -ήσ- before the ending</p>
+      <table>
+        <tr><th>Present (I)</th><th>→ Subjunctive (I)</th><th>Meaning</th></tr>
+        <tr><td>μιλώ</td><td class="hi-p">να μιλήσω</td><td>to speak</td></tr>
+        <tr><td>τηλεφωνώ</td><td class="hi-p">να τηλεφωνήσω</td><td>to call</td></tr>
+        <tr><td>βοηθώ</td><td class="hi-p">να βοηθήσω</td><td>to help</td></tr>
+        <tr><td>αγοράζω (A!) → </td><td class="hi-p">να αγοράσω</td><td>to buy (-ζω→-σω)</td></tr>
+      </table>
+
+      <p style="font-size:.85rem;font-weight:600;margin:.75rem 0 .4rem">Step 5 — Add the person ending (same as Group A present!)</p>
+      <table>
+        <tr><th>Person</th><th>Ending</th><th>Example</th></tr>
+        <tr><td>I</td><td class="hi-p">-ω</td><td>να αγοράσ-ω / να πληρώσ-ω</td></tr>
+        <tr><td>you</td><td class="hi-p">-εις</td><td>να αγοράσ-εις / να πληρώσ-εις</td></tr>
+        <tr><td>he/she</td><td class="hi-p">-ει</td><td>να αγοράσ-ει</td></tr>
+        <tr><td>we</td><td class="hi-p">-ουμε</td><td>να αγοράσ-ουμε</td></tr>
+        <tr><td>you pl</td><td class="hi-p">-ετε</td><td>να αγοράσ-ετε</td></tr>
+        <tr><td>they</td><td class="hi-p">-ουν</td><td>να αγοράσ-ουν</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-ex">💬 Full examples in real sentences</div>
+    <div class="block-body">
+      <div class="ex-p"><div class="gr">Θέλω να πάω στην αγορά.</div><div class="pr">THE-lo na PA-o steen a-go-RA</div><div class="en">I want to go to the market. (πηγαίνω → irregular → να πάω)</div></div>
+      <div class="ex-p"><div class="gr">Πρέπει να πληρώσουμε τον λογαριασμό.</div><div class="pr">PREP-i na pli-RO-soo-me ton lo-ga-ria-SMO</div><div class="en">We must pay the bill. (πληρώνω → -νω → -σ- + ουμε)</div></div>
+      <div class="ex-p"><div class="gr">Μπορείς να με βοηθήσεις λίγο;</div><div class="pr">bo-REES na me vo-i-THEE-sis LEE-go</div><div class="en">Can you help me a little? (βοηθώ → Group B → add -ήσ- → εις)</div></div>
+      <div class="ex-p"><div class="gr">Δεν θέλω να φάω τώρα.</div><div class="pr">then THE-lo na FA-o TO-ra</div><div class="en">I don't want to eat now. (τρώω → irregular → να φάω)</div></div>
+      <div class="ex-p"><div class="gr">Να μην ξεχάσεις να γράψεις τη λίστα!</div><div class="pr">na min kse-HA-sis na GRAP-sis ti LI-sta</div><div class="en">Don't forget to write the list! (ξεχνάω→ξεχάσεις, γράφω→γράψεις — both Group A)</div></div>
+      <div class="ex-p"><div class="gr">Θέλω να μιλήσω ελληνικά καλά.</div><div class="pr">THE-lo na mi-LEE-so e-li-ni-KA ka-LA</div><div class="en">I want to speak Greek well. (μιλώ → Group B → να μιλήσω)</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title bt-mem">⚠️ Shopping vocabulary to memorise</div>
+    <div class="block-body">
+      <div class="vocab-grid">
+        <div class="vcard"><div class="vgr">η αγορά</div><div class="ven">market / shopping</div></div>
+        <div class="vcard"><div class="vgr">το σούπερ μάρκετ</div><div class="ven">supermarket</div></div>
+        <div class="vcard"><div class="vgr">το μαγαζί</div><div class="ven">shop / store</div></div>
+        <div class="vcard"><div class="vgr">Πόσο κάνει;</div><div class="ven">How much is it?</div></div>
+        <div class="vcard"><div class="vgr">Πόσο κάνουν;</div><div class="ven">How much are they?</div></div>
+        <div class="vcard"><div class="vgr">Θέλω να αγοράσω…</div><div class="ven">I want to buy…</div></div>
+        <div class="vcard"><div class="vgr">ένα κιλό</div><div class="ven">one kilo</div></div>
+        <div class="vcard"><div class="vgr">μισό κιλό</div><div class="ven">half a kilo</div></div>
+        <div class="vcard"><div class="vgr">Μπορώ να δοκιμάσω;</div><div class="ven">Can I try it?</div></div>
+        <div class="vcard"><div class="vgr">Ορίστε!</div><div class="ven">Here you are!</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz"><div class="quiz-title">🎯 Unit 7 Quiz — The Subjunctive</div><div id="quiz-p7"></div><div class="quiz-score" id="score-p7"></div></div>
+</div>
+</div>
+
+<script>
+// ─── PAGE SWITCHING ───────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  const map = {home:0,pstruct:1,p0:2,p1:3,p2:4,p3:5,p4:6,p5:7,p6:8,p7:9};
+  const btns = document.querySelectorAll('.nav-btn');
+  if (map[id] > 0) btns[map[id]-1].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ─── QUIZ ENGINE ─────────────────────────────────
+const QUIZZES = {
+  'p0': [
+    {q:'Which letter makes the [v] sound in Greek?',opts:['Β β','Π π','Φ φ','Ω ω'],a:0,fb:'Β β says [v] — NOT [b]! B is ΜΠ μπ in Greek.'},
+    {q:'The [i] sound ("ee") can be written how many different ways in Greek?',opts:['2 ways','3 ways','5 ways','7 ways'],a:2,fb:'η, ι, υ, οι, ει — all five make the same [i] sound. You must memorise which spelling each word uses.'},
+    {q:'Which of these is the correct pronunciation of "ευχαριστώ"?',opts:['EU-cha-ris-to','ef-ha-ri-STO','eu-KHA-risto','e-FU-aristo'],a:1,fb:'The stress falls on the last syllable -ΣΤΩ. The φ in ευ makes an [f] sound.'},
+    {q:'What does the accent mark ΄ tell you?',opts:['The word is a verb','That syllable is stressed — say it louder','The letter is silent','It is a question'],a:1,fb:'Every Greek word has one stressed syllable, marked by ΄. Always pronounce that syllable louder and longer.'},
+    {q:'Θ θ sounds like…',opts:['T in "top"','th in "the" (soft)','th in "think" (hard)','Z in "zero"'],a:2,fb:'Θ θ = hard "th" like in "think" or "three". Δ δ is the soft "th" like in "the".'}
+  ],
+  'p1': [
+    {q:'How do you say "I am from Egypt" in Greek?',opts:['Είμαι από την Αίγυπτο','Είμαστε στην Αίγυπτο','Είσαι από Αίγυπτο','Έχω Αίγυπτο'],a:0,fb:'Είμαι (I am) + από (from) + την Αίγυπτο. Note: "Egypt" is feminine so we use την.'},
+    {q:'What is the "he/she" form of είμαι?',opts:['είμαι','είσαι','είναι','είμαστε'],a:2,fb:'είναι is used for he, she, it — AND also for they! (αυτός/αυτή/αυτό είναι AND αυτοί/αυτές/αυτά είναι)'},
+    {q:'Which ending does a Group A verb take for "you" (εσύ)?',opts:['-ω','-εις','-ει','-ουμε'],a:1,fb:'εσύ (you singular) takes -εις. So κάνω → κάν-εις, διαβάζω → διαβάζ-εις.'},
+    {q:'What gender is the noun "το βιβλίο" (book)?',opts:['Masculine','Feminine','Neuter','It has no gender'],a:2,fb:'Το tells you it is neuter. Neuter nouns usually end in -ο, -ι, or -μα.'},
+    {q:'How do you say "Good evening" in Greek?',opts:['Καλημέρα','Καληνύχτα','Καλησπέρα','Γεια σου'],a:2,fb:'Καλησπέρα = good evening. Καλημέρα = good morning. Καληνύχτα = good night.'}
+  ],
+  'p2': [
+    {q:'Ο Πέτρος βλέπει ___ φίλο.',opts:['ο','η','τον','τη'],a:2,fb:'φίλος is masculine. As an OBJECT, it takes τον (not ο). The noun also changes: φίλος → φίλο.'},
+    {q:'Which article do you use for a feminine noun that is the OBJECT of a sentence?',opts:['η','τον','την','ο'],a:2,fb:'Feminine object = την (or τη before consonants). Example: βλέπω την Ζωή.'},
+    {q:'σε + το becomes…',opts:['στην','στον','στο','σετο'],a:2,fb:'σε + το = στο. Similarly: σε + τον = στον, σε + την = στην. They contract!'},
+    {q:'What is the "you" form of the verb μιλώ (Group B1)?',opts:['μιλείς','μιλάς','μιλώ','μιλάει'],a:1,fb:'Group B1 "you" form = -άς. So μιλ-άς. This is different from B2 which uses -είς.'},
+    {q:'What is the irregular "I go" in Greek?',opts:['πηγαίνω','παίζω','πάω','φεύγω'],a:2,fb:'πάω is the informal form of πηγαίνω used much more in everyday speech. Both mean "I go".'}
+  ],
+  'p3': [
+    {q:'Where does the possessive "μου" go in a sentence?',opts:['Before the article','After the article, before the noun','After the noun','It can go anywhere'],a:2,fb:'In Greek, possessives always come AFTER the noun: ο φίλος μου (my friend), NOT μου φίλος.'},
+    {q:'What is the plural of "ο φίλος"?',opts:['οι φίλης','τα φίλα','οι φίλοι','οι φίλες'],a:2,fb:'Masculine nouns ending in -ος become -οι in the plural: φίλος → φίλοι. Article changes ο → οι.'},
+    {q:'Which question word means "why"?',opts:['πού','πώς','γιατί','πότε'],a:2,fb:'γιατί = why. πού = where, πώς = how, πότε = when.'},
+    {q:'What is the plural of "το παιδί" (child)?',opts:['τα παιδίς','τα παιδιά','οι παιδιοί','τα παιδία'],a:1,fb:'Neuter nouns ending in -ί become -ιά in the plural: παιδί → παιδιά. Article: το → τα.'},
+    {q:'How do you say "his house" in Greek?',opts:['του σπίτι','το σπίτι του','σπίτι του','του το σπίτι'],a:1,fb:'το σπίτι του — the possessive comes AFTER the noun. The full phrase keeps the article: το σπίτι.'}
+  ],
+  'p4': [
+    {q:'Which adjective form matches "η ταβέρνα" (taverna)?',opts:['καλός','καλή','καλό','καλοί'],a:1,fb:'η ταβέρνα is feminine, so you need the feminine adjective: καλή. Always match the gender!'},
+    {q:'How do you say "more expensive" in Greek?',opts:['ακριβώτερο','πιο ακριβό','το ακριβό','παρά ακριβό'],a:1,fb:'In Greek, comparatives are made with πιο + adjective. πιο ακριβό = more expensive. Very simple!'},
+    {q:'Which verb group does "τηλεφωνώ" belong to?',opts:['Group A (-ω)','Group B1 (-ώ with -άς for you)','Group B2 (-ώ with -είς for you)','Irregular'],a:2,fb:'τηλεφωνώ is Group B2. The "you" form is τηλεφωνείς (not -άς like B1). Other B2: μπορώ, αργώ.'},
+    {q:'How do you politely order "one hot chocolate" (η ζεστή σοκολάτα)?',opts:['Θέλω ένας ζεστής σοκολάτα','Θα ήθελα μία ζεστή σοκολάτα','Δώσε μου ένα ζεστό σοκολάτα','Παρακαλώ η ζεστή σοκολάτα'],a:1,fb:'σοκολάτα is feminine, so: μία (a/one fem) + ζεστή (adj fem) + σοκολάτα. Θα ήθελα is the polite "I would like."'},
+    {q:'Μου αρέσει means…',opts:['I want it','I need it','I like it','I have it'],a:2,fb:'Μου αρέσει = I like it (literally "it pleases me"). Μου αρέσουν = I like them (plural things).'}
+  ],
+  'p5': [
+    {q:'Which of these is CORRECT?',opts:['Βλέπω ο φίλος','Βλέπω τον φίλος','Βλέπω τον φίλο','Βλέπω φίλο τον'],a:2,fb:'Object = accusative: τον (not ο) + noun changes φίλος → φίλο. Both the article AND noun change!'},
+    {q:'Είμαι ___ Αθήνα. (I live in Athens)',opts:['σε','στην','στον','από'],a:1,fb:'σε + την = στην. Αθήνα is feminine so: στην Αθήνα. The prepositions σε + article always contract.'},
+    {q:'My sister = ___',opts:['μου αδελφή','η αδελφή μου','αδελφή μου η','η μου αδελφή'],a:1,fb:'η αδελφή μου — article first, then noun, then possessive. Greek possessives always come AFTER the noun.'},
+    {q:'Which sentence is correct?',opts:['Ο καλή φίλη','Η καλός φίλη','Η καλή φίλη','Η καλό φίλη'],a:2,fb:'φίλη is feminine, so BOTH the article (η) and adjective (καλή) must be feminine form.'},
+    {q:'What is the "we" ending for Group A verbs?',opts:['-ουν','-ετε','-ουμε','-εις'],a:2,fb:'εμείς (we) takes -ουμε for Group A verbs: κάν-ουμε, γράφ-ουμε, μέν-ουμε.'}
+  ],
+  'p6': [
+    {q:'What type of verb is "κοιμάμαι"?',opts:['Group A regular','Group B1','Reflexive (-μαι verb)','Irregular'],a:2,fb:'κοιμάμαι ends in -μαι — it is a reflexive verb describing an action done to oneself (sleeping). The "you" form is κοιμάσαι.'},
+    {q:'How do you say "I never eat late"?',opts:['Τρώω ποτέ αργά','Ποτέ δεν τρώω αργά','Δεν τρώω πάντα αργά','Ποτέ τρώω δεν αργά'],a:1,fb:'"Never" in Greek = ποτέ + δεν together. Always: δεν … ποτέ or ποτέ δεν. You need BOTH words.'},
+    {q:'What does the genitive case express?',opts:['The object of the sentence','Possession or "of" relationship','The subject of the sentence','A question'],a:1,fb:'The genitive = possession / "of". τα γενέθλια του Γιώργου = George\'s birthday (the birthday OF George).'},
+    {q:'What is the genitive of "ο Γιώργος"?',opts:['τον Γιώργο','του Γιώργου','της Γιώργου','ο Γιώργου'],a:1,fb:'Masculine -ος nouns: genitive = του + noun changes to -ου. Γιώργος → του Γιώργου.'},
+    {q:'"At 3 o&rsquo;clock" in Greek is&hellip;',opts:['Στην 3','Στις 3','Στο 3','Σε 3'],a:1,fb:'For time "at 2, 3, 4…": use στις (because the hours are feminine plural: οι 3 o&rsquo;clock). Exception: at 1 = στη 1 (singular feminine).'}
+  ],
+  'p7': [
+    {q:'When do you use the subjunctive form of a verb?',opts:['After "και" (and)','After "να"','When talking about the past','When asking a question'],a:1,fb:'Every time you see να, the next verb must be in the subjunctive. This applies after θέλω να, πρέπει να, μπορώ να, etc.'},
+    {q:'What is the subjunctive of "τρώω" (to eat)?',opts:['να τρώξω','να τρώσω','να φάω','να τρώω'],a:2,fb:'τρώω is irregular! Its subjunctive is να φάω — a completely different word. Just memorise it.'},
+    {q:'διαβάζω (to read) → subjunctive I form?',opts:['να διαβάξω','να διαβάσω','να διαβάζω','να διαβάφω'],a:1,fb:'διαβάζω ends in -ζω → subjunctive stem changes to -σ-. So: να διαβάσω. -ζω always becomes -σω.'},
+    {q:'μιλώ (to speak) → subjunctive I form?',opts:['να μιλάσω','να μιλήσω','να μιλέσω','να μιλόσω'],a:1,fb:'μιλώ is Group B (ends in -ώ with accent) → add -ήσ- before the ending → να μιλήσω.'},
+    {q:'Complete the sentence: Πρέπει ___ πληρώσουμε τον λογαριασμό.',opts:['να','νε','που','ότι'],a:0,fb:'πρέπει να = must. After πρέπει, you always need να before the verb. Here: να πληρώσουμε (we form).'},
+    {q:'What is the subjunctive of "πηγαίνω" (to go)?',opts:['να πηγαίνω','να πηγήσω','να πάω','να πήγω'],a:2,fb:'πηγαίνω is completely irregular in the subjunctive: να πάω. Think of the phrase "πάμε!" (let\'s go!) — same root.'}
+  ],
+  'pstruct': [
+    {q:'You see "τον" before a noun. What does this tell you?',opts:['It is the subject of the sentence','It is a masculine or feminine object','It is a genitive (possession)','It is a plural noun'],a:1,fb:'τον signals a MASCULINE accusative (object). τον φίλο = the friend (as object). Feminine object = την. To signal subject, you would see ο (not τον).'},
+    {q:'How do you make a sentence negative in Greek?',opts:['Put "όχι" at the start','Put "δεν" directly before the verb','Put "μην" at the end','Change the verb ending'],a:1,fb:'δεν goes DIRECTLY before the verb, always. Nothing separates δεν from its verb. Example: Δεν πάω. = I am not going.'},
+    {q:'What is the plural of "η φίλη" (friend, feminine)?',opts:['τα φίλα','οι φίλοι','οι φίλες','τις φίλες'],a:2,fb:'Feminine nouns ending in -η take -ες in the plural. Article η → οι. So: η φίλη → οι φίλες.'},
+    {q:'Which signals a WH question in Greek?',opts:['A verb ending in -ει','The word "να" at the start','A question word like τι, πού, ποιος at the start','The word "δεν" before the verb'],a:2,fb:'WH questions start with a question word: τι (what), πού (where), ποιος/ποια (who), πότε (when), γιατί (why), πώς (how), πόσο (how much).'},
+    {q:'Ο φίλος μου βλέπει την ταινία. → Make it negative:',opts:['Ο φίλος μου όχι βλέπει την ταινία','Ο φίλος μου βλέπει δεν την ταινία','Ο φίλος μου δεν βλέπει την ταινία','Δεν ο φίλος μου βλέπει την ταινία'],a:2,fb:'δεν goes directly before the verb: δεν βλέπει. The subject (ο φίλος μου) stays before δεν, and the object (την ταινία) stays after the verb.'},
+    {q:'Which is correct for "my brother\'s house"?',opts:['το σπίτι μου αδελφός','το σπίτι του αδελφού μου','η σπίτι του αδελφός μου','το σπίτι αδελφός μου'],a:1,fb:'Genitive: ο αδελφός (brother) → του αδελφού (of the brother). Plus possessive μου after. So: το σπίτι + του αδελφού + μου = my brother\'s house.'},
+    {q:'σε + την contracts to…',opts:['στα','στον','στην','στη'],a:2,fb:'σε + την = στην. Always. Example: Μένω στην Αθήνα (I live in Athens). σε+τον=στον, σε+το=στο, σε+τα=στα.'}
+  ]
+};
+
+function buildQuiz(pageId) {
+  const qs = QUIZZES[pageId];
+  const container = document.getElementById('quiz-' + pageId);
+  const scoreBox = document.getElementById('score-' + pageId);
+  if (!container || !qs) return;
+  let answered = 0;
+  let correct = 0;
+
+  qs.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'q';
+    div.innerHTML = `
+      <div class="q-num">Question ${qi+1} of ${qs.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-opts">
+        ${q.opts.map((o,oi)=>`<div class="q-opt" data-qi="${qi}" data-oi="${oi}" onclick="answer(this,'${pageId}',${qi},${oi})">${String.fromCharCode(65+oi)}. ${o}</div>`).join('')}
+      </div>
+      <div class="q-fb" id="fb-${pageId}-${qi}">${q.fb}</div>
+    `;
+    container.appendChild(div);
+  });
+
+  const btn = document.createElement('button');
+  btn.className = 'quiz-btn';
+  btn.style.display = 'none';
+  btn.textContent = 'See my score';
+  btn.id = 'show-score-' + pageId;
+  btn.onclick = () => showScore(pageId, correct, qs.length);
+  container.appendChild(btn);
+}
+
+window.answer = function(el, pageId, qi, oi) {
+  const qs = QUIZZES[pageId];
+  const q = qs[qi];
+  const opts = el.parentElement.querySelectorAll('.q-opt');
+  if (el.classList.contains('disabled')) return;
+  opts.forEach(o => o.classList.add('disabled'));
+  if (oi === q.a) {
+    el.classList.add('correct');
+    window['correct_'+pageId] = (window['correct_'+pageId]||0) + 1;
+  } else {
+    el.classList.add('wrong');
+    opts[q.a].classList.add('correct');
+  }
+  const fb = document.getElementById('fb-' + pageId + '-' + qi);
+  fb.classList.add('show', oi === q.a ? 'ok' : 'no');
+  window['answered_'+pageId] = (window['answered_'+pageId]||0) + 1;
+  if (window['answered_'+pageId] === qs.length) {
+    document.getElementById('show-score-' + pageId).style.display = 'inline-block';
+  }
+};
+
+function showScore(pageId, c, total) {
+  const real = window['correct_'+pageId] || 0;
+  const scoreBox = document.getElementById('score-' + pageId);
+  scoreBox.style.display = 'block';
+  const pct = Math.round((real/total)*100);
+  let msg = pct===100?'🏆 Perfect! Outstanding work!'
+           :pct>=80?'🎉 Great job! You know this well.'
+           :pct>=60?'👍 Good effort — review the red answers and try again.'
+           :'📚 Keep studying — read the feedback for each wrong answer.';
+  scoreBox.innerHTML = `
+    <h3>${real} / ${total} correct (${pct}%)</h3>
+    <p>${msg}</p>
+    <button class="quiz-reset" onclick="resetQuiz('${pageId}')">Try again</button>
+  `;
+}
+
+function resetQuiz(pageId) {
+  const container = document.getElementById('quiz-' + pageId);
+  const scoreBox = document.getElementById('score-' + pageId);
+  container.innerHTML = '';
+  scoreBox.innerHTML = '';
+  scoreBox.style.display = 'none';
+  window['answered_'+pageId] = 0;
+  window['correct_'+pageId] = 0;
+  buildQuiz(pageId);
+}
+
+// Build all quizzes on load
+Object.keys(QUIZZES).forEach(buildQuiz);
+</script>
+</body>
+</html>
